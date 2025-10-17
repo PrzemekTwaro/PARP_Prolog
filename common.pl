@@ -1,0 +1,11 @@
+:- multifile describe/1.
+:- multifile path/2.
+:- multifile talk/1.
+
+:-[respect].
+:-[money].
+:-[instructions].
+
+print_dialog(X) :-
+    write(X), nl,
+    get_single_char(_).

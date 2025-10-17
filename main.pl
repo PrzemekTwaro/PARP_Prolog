@@ -1,13 +1,8 @@
-:- dynamic i_am_at/1.
-:- dynamic aktualne_pietro/1.
+:-[common].
+:-[first_floor].
+:-[ground_floor].
 
-i_am_at(lecture_131).
-aktualne_pietro(piwnica).     
-
-
-:-[instructions].
-:-[places].
-:-[interactions].
+i_am_at(coatroom).
 
 welcome :-
     write("Reminder: Screenplay isn't based on any real situations."),nl,
@@ -17,13 +12,17 @@ welcome :-
 instructions :-
     nl,
     write("Instructions:"),nl,
-    write("n. e. w. s. -- to move to the north, east, west, south"), nl,
-    write("take Object. -- to take an object to your inventory"),nl,
-    write("look. -- "),nl,
-    write("interact(character). -- "),nl,
-    write("mapa. -- aby wyjac telefon z kieszeni i sprawdzic rozklad sal na aktualnym pietrze").
+    write("go(place) -> go to place"), nl,
+    write("take(object) -> to take an object to your inventory"),nl,
+    write("look -> to look around you "),nl,
+    write("talk(person) -> to talk to a person"),nl,
+    write("show_respect -> to see how many respect points do you have"),nl,
+    write("show_money -> to see how much money do you have"),nl,
+    write("show_map -> to see the map of the current floor (not implemented yet)"),nl.
 
+intro.
 
 start :-
     welcome,
-    instructions.
+    instructions,
+    intro.
