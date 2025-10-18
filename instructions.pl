@@ -13,7 +13,7 @@ go(There) :-
     !, look.
 
 go(_) :-
-    write("You can''t go there.").
+    write("You can't go there.").
 
 talk() :-
     write("Who do you want to talk to?"), nl.
