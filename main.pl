@@ -2,6 +2,8 @@
 :-[first_floor].
 :-[ground_floor].
 
+respect(0).
+money(200).
 i_am_at(coatroom).
 
 welcome :-

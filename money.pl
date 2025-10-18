@@ -1,7 +1,5 @@
 :- dynamic money/1.
 
-money(20).
-
 show_money :-
     money(X),
     write('You have '),
