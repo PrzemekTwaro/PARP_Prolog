@@ -38,9 +38,9 @@ describe(woman_toilet) :-
 describe(corridor_dean_office) :-
     write("You are standing near the dean office"),nl,
     write("You can go to the boss room"),nl,
-    write("You can go to the man toilet"),nl.
+    write("You can go to the man toilet"),nl,
     write("You can go back to corridor"),nl,
-    write("You can go to the lecture 161"),nl.
+    write("You can go to the lecture 161"),nl,
     write("You see one student nearby"),nl.
 
 
@@ -64,7 +64,8 @@ describe(corridor_room_119) :-
 describe(big_head_monument) :-
     write("You are near the big head monument."),nl,
     write("It's huge and scary but there is someone else"),nl,
-    write("Guy with a hat is looking at you"),nl. #interaction
+    write("Guy with a hat is looking at you"),nl.
+    /* interaction */
 
 describe(dean_room) :-
     write("You are in the dean office."),nl,
@@ -83,8 +84,5 @@ path(corridor, lecture_133).
 
 talk(student1):-
     i_am_at(lecture_133),
-    write("Hi"), nl
-    .
-
-
-write("You are "),nl,
+    write("Hi"), nl,
+    write("You are "),nl.
