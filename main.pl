@@ -1,6 +1,8 @@
 :-[common].
-:-[first_floor].
+:-[elevator].
 :-[ground_floor].
+:-[first_floor].
+:-[floor_28].
 
 respect(0).
 money(200).

@@ -1,8 +1,13 @@
+:- dynamic sandwitch_price/1.
+:- dynamic library_price/1.
+/* talked_to is used to mark thet there is no further dialog available for the given person*/
+:- dynamic talked_to/1.
+
 /* Coatroom */
 
 describe(coatroom) :-
-    write("You stand in front of the coatroom."),nl,
-    write("There is an ugly_corridor to your left."),nl,
+    write("You stand in front of the coatroom."), nl,
+    write("There is an ugly_corridor to your left."), nl,
     write("Your friend Jack is coming your way."), nl.
 
 talk(jack) :-
@@ -13,23 +18,32 @@ talk(jack) :-
 /* Ugly corridor */
 
 describe(ugly_corridor) :-
-    write("You're in the ugly_corridor."),nl,
-    write("*Damn. Being here makes me depressed...*"),nl,
-    write("You see a group of first year students sweating about ARKO x86 kolos."),nl,
-    write("There is a coatroom behind you, amplitron and a caffe down the hall."), nl,
-    write("*Should I go there and find some happiness in food?*"), nl,
-    write("*Or should I check out what's going on in amplitron?*"), nl.
-    /* TODO: add elevator */
+    write("You're in the ugly_corridor."), nl,
+    write("It ends with a coatroom on one side, and with a cisco_academy on the other side."), nl,
+    write("You can go to the library or wrs_room from here."), nl,
+    write("There is an elevator."), nl,
+    write("It shows it's on the 28th floor... *Hmmm... weird...*"), nl,
+    write("*Damn. Being here makes me depressed...*"), nl,
+    write("You see a group of first year students sweating about ARKO x86 kolos."), nl,
+    write("There is amplitron_club and a caffe down the hall."), nl,
+    write("*Should I get some food?*"), nl.
 
 /* Caffe */
 
 describe(caffe) :-
-    write("You're in the caffe."),nl,
-    write("Doors to the ugly_corridor are behind you."),nl,
-    write("*Them prices are not bad...*"),nl,
+    write("You're in the caffe."), nl,
+    write("Doors to the ugly_corridor are behind you."), nl,
+    write("*Them prices are not bad...*"), nl,
     write("*I wonder for how long*"), nl,
     write("You see your friend Mark hungrily looking at the sandwiches."), nl.
 
+
+sandwitch_price(10).
+
+talk(mark) :-
+    talked_to(mark),
+    print_dialog("Mark: thanks bro!"),
+    !.
 
 talk(mark) :-
     i_am_at(caffe),
@@ -37,14 +51,18 @@ talk(mark) :-
     print_dialog("Mark: Dude, I left my wallet at home and I'm starving. Can you get me a sandwitch? I will give you the money back... sometime... probably."), nl,
     print_dialog("You: Let me check my wallet..."), nl,
     show_money(),
-    print_dialog("*The sandwitch is 12 zl..."), nl,
+    sandwitch_price(S),
+    string_concat("The sandwitch is ", S, Part1),
+    string_concat(Part1, " zl...", Final),
+    print_dialog(Final), nl,
     money(X),
-    ( X >= 12 ->
+    ( X >= S ->
         print_dialog("*I don't want him to starve, I guess.*"), nl,
-        spend_money(12),
+        spend_money(S),
         print_dialog("You: here you go. Here is your sandwitch."), nl,
         print_dialog("Mark: Dude, you're awsome. Thanks bro!"), nl,
-        add_respect(5)
+        add_respect(5),
+        assert(talked_to(mark))
     ;
         print_dialog("You: Sorry, I can't afford it..."), nl,
         print_dialog("Mark: Seriously man!?"), nl,
@@ -52,14 +70,68 @@ talk(mark) :-
     ).
 
 
-/* Amplitron */
+/* Amplitron Club */
 
-describe(amplitron) :-
-    write("You're in amplitron."), nl,
+describe(amplitron_club) :-
+    write("You're in amplitron_club."), nl,
     write("There is a door to ugly_corridor."), nl,
     write("People are chilling, listening to music."), nl.
-    /* TODO */
 
+
+/* CISCO Academy */
+
+describe(cisco_academy) :-
+    write("You're by the cisco_academy."), nl,
+    write("There is an ugly_corridor to your right."), nl,
+    write("Nothing interesting here..."), nl.
+
+
+/* Library */
+
+describe(library) :-
+    write("You're in the library."), nl,
+    write("There is a door to ugly_corridor."), nl,
+    write("The librarian looks at you as if something is really off..."), nl,
+    write("*Is it because of those 10 books I never returned from last year?*"), nl,
+    write("*I'm pretty sure I lost them all. I should probably pay the fee...*"), nl.
+
+library_price(200).
+
+talk(librarian) :-
+    talked_to(librarian),
+    print_dialog("librarian: Shhh... this is a library."),
+    !.
+
+talk(librarian) :-
+    i_am_at(library),
+    print_dialog("You: Good afternoon ma'am. I would like to pay the fees for the books I never returned. You see... the thing is I've lost them."), nl,
+    library_price(P),
+    string_concat("librarian: Finally!!! You should have done it a long time ago mister. It's gonna be ", P, Part1),
+    string_concat(Part1, " zl.", Final),
+    print_dialog(Final), nl,
+    money(X),
+    ( X >= P ->
+        print_dialog("You: Here you go."), nl,
+        spend_money(P),
+        print_dialog("*Holy cow I am BROKE*"), nl,
+        add_respect(20),
+        assert(talked_to(librarian))
+    ;
+        print_dialog("You: Oh I am so sorry, I don't have this much money"), nl,
+        NewPrice is P + 50,
+        retract(library_price(P)),
+        assert(library_price(NewPrice)),
+        string_concat("librarian: You better bring it soon. Next time it is going to be ", NewPrice, Part1_2),
+        string_concat(Part1_2, ".", Final_2),
+        print_dialog(Final_2), nl
+    ).
+
+/* WRS room */
+
+describe(wrs_room) :-
+    write("You're in the wrs_room."), nl,
+    write("There is a door to ugly_corridor."), nl,
+    write("..."), nl.
 
 /* Paths */
 
@@ -70,5 +142,14 @@ path(ugly_corridor, coatroom).
 path(ugly_corridor, caffe).
 path(caffe, ugly_corridor).
 
-path(ugly_corridor, amplitron).
-path(amplitron, ugly_corridor).
+path(ugly_corridor, amplitron_club).
+path(amplitron_club, ugly_corridor).
+
+path(ugly_corridor, cisco_academy).
+path(cisco_academy, ugly_corridor).
+
+path(ugly_corridor, library).
+path(library, ugly_corridor).
+
+path(ugly_corridor, wrs_room).
+path(wrs_room, ugly_corridor).
