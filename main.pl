@@ -27,4 +27,6 @@ intro.
 start :-
     welcome,
     instructions,
-    intro.
+    intro,
+    write("---------------------------------------------------------------------"),nl,
+    look.
