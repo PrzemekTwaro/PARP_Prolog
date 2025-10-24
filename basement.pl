@@ -69,7 +69,7 @@ describe(lab_09) :-
 
 
 describe(desks):-
-    write("You are next to desks").
+    write("You are next to desks"),nl,
     write("oh that smell is killing you."),nl,
     write("You are next to the group of programists."),nl,
     write("I guess you can try talking to them, maybe they know something.").

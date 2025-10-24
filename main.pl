@@ -1,8 +1,10 @@
 :-[common].
 :-[first_floor].
 :-[ground_floor].
-
-i_am_at(coatroom).
+:-[basement].
+:-[instructions].
+i_am_at(left_elevator).
+current_floor(basement).
 
 welcome :-
     write("Reminder: Screenplay isn't based on any real situations."),nl,

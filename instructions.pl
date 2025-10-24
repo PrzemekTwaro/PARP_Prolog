@@ -1,4 +1,6 @@
 :- dynamic i_am_at/1.
+:- dynamic current_floor/1.
+
 
 look :-
     i_am_at(Place),
@@ -17,3 +19,11 @@ go(_) :-
 
 talk() :-
     write("Who do you want to talk to?"), nl.
+
+
+show_map() :-
+        current_floor(X),
+        draw_map(X).
+
+
+
