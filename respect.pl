@@ -1,7 +1,5 @@
 :- dynamic respect/1.
 
-respect(0).
-
 show_respect :-
     respect(X),
     write('You have '),

@@ -1,10 +1,17 @@
 :-[common].
-:-[first_floor].
+:-[elevator].
 :-[ground_floor].
+
 :-[basement].
 :-[instructions].
-i_am_at(left_elevator).
-current_floor(basement).
+:-[first_floor].
+:-[floor_28].
+:-retractall(waffle_task), retractall(i_am_at(_)),retractall(current_floor(_)).
+respect(0).
+money(200).
+
+
+
 
 welcome :-
     write("Reminder: Screenplay isn't based on any real situations."),nl,
@@ -27,4 +34,8 @@ intro.
 start :-
     welcome,
     instructions,
-    intro.
+    intro,
+    write("---------------------------------------------------------------------"),nl,
+    assert(i_am_at(left_wing)),
+    assert(current_floor(basement)),
+    look.

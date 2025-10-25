@@ -7,15 +7,19 @@ look :-
     describe(Place),
     nl.
 
+
 go(There) :-
     i_am_at(Here),
     path(Here, There),
+    flor(There, Floor),
     retract(i_am_at(Here)),
     assert(i_am_at(There)),
+    retract(current_floor(_)),
+    assert(current_floor(Floor)),
     !, look.
 
 go(_) :-
-    write("You can''t go there.").
+    write("You can't go there.").
 
 talk() :-
     write("Who do you want to talk to?"), nl.
