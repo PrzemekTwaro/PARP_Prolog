@@ -17,7 +17,14 @@ flor(right_elevator, none).
 %first_floor%
 flor(left_corridor, first_floor).
 flor(woman_toilet, first_floor).
-flor(corridor_A, first_floor).
+flor(corridor_D, first_floor).
+flor(dean_office, first_floor).
+flor(corridor_E, first_floor).
+flor(man_toilet, first_floor).
+flor(corridor_F, first_floor).
+flor(lecture_161, first_floor).
+flor(lecture_133, first_floor).
+flor(right_corridor, first_floor).
 
 
 
