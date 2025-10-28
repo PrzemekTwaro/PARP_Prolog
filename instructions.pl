@@ -55,3 +55,16 @@ notice_objects_at(Place) :-
         fail.
 
 notice_objects_at(_).
+
+
+drop(X) :-
+        holding(X),
+        i_am_at(Place),
+        retract(holding(X)),
+        assert(at(X, Place)),
+        write('OK.'),
+        !, nl.
+
+drop(_) :-
+        write('You aren''t holding it!'),
+        nl.
