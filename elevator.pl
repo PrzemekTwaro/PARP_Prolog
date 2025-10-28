@@ -1,8 +1,7 @@
+%ground_floor%
 flor(ugly_corridor,ground_floor).
 
-
-
-
+%basement%
 flor(left_wing,basement).
 flor(corridor_A,basement).
 flor(corridor_B,basement).
@@ -12,12 +11,13 @@ flor(lab_09,basement).
 flor(chill_zone,basement).
 flor(right_wing,basement).
 flor(restroom,basement).
-flor(left_elevator,none).
+flor(left_elevator, none).
+flor(right_elevator, none).
 
-
-
-flor(left_corridor,first_floor).
-
+%first_floor%
+flor(left_corridor, first_floor).
+flor(woman_toilet, first_floor).
+flor(corridor_A, first_floor).
 
 
 

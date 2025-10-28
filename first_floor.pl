@@ -1,4 +1,10 @@
 /* lecture 133 */
+:- [basement].
+
+draw_map(first_floor):-
+        write("                [left_elevator]     [lecture_161]    [man_toilet]    [lecture_133]    [right_elevator]"),nl,nl,
+        write("[woman_toilet]--[left_corridor]-----[corridor_A]-----[corridor_B]----[corridor_C]-----[right_corridor]--[woman_toilet]"),nl,nl,
+        write("                                                     [dean_office]").
 
 describe(lecture_133) :-
     write("You are at lecture. How did you appeared here?"),nl,
@@ -71,12 +77,8 @@ describe(corridor_room_102) :-
     write("There are many students here"),nl,
     write("You can go back to corridor near lecture 161"),nl.
 
-describe(left_corridor) :-
-    write("You are in left corridor").
-
 path(lecture_133, corridor).
 path(corridor, lecture_133).
-path(left_corridor,left_elevator).
 
 talk(student1):-
     i_am_at(lecture_133),
