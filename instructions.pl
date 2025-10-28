@@ -28,9 +28,7 @@ talk() :-
     write("Who do you want to talk to?"), nl.
 
 
-show_map() :-
-        current_floor(X),
-        draw_map(X).
+
 
 draw_map(ground_floor):- %TODO%
         write("[left_elevator]                                  [WRS]                     [right_elevator]"),nl,nl,
@@ -46,7 +44,10 @@ draw_map(first_floor):-
         write("                [left_elevator]                  [man_toilet]                                 [right_elevator]"),nl,nl,
         write("[woman_toilet]--[left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]-----[right wing]--[woman_toilet]"),nl,nl,
         write("                                                 [dean_office]").
-
+        
+show_map() :-
+        current_floor(X),
+        draw_map(X).
 
 take(X) :-
         holding(X),

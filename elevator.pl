@@ -1,4 +1,8 @@
 flor(ugly_corridor,ground_floor).
+
+
+
+
 flor(left_wing,basement).
 flor(corridor_A,basement).
 flor(corridor_B,basement).
@@ -9,6 +13,10 @@ flor(chill_zone,basement).
 flor(right_wing,basement).
 flor(restroom,basement).
 flor(left_elevator,none).
+
+
+
+flor(left_corridor,first_floor).
 
 
 
