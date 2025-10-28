@@ -1,6 +1,5 @@
 /* lecture 133 */
 
-
 describe(lecture_133) :-
     write("You are at lecture. How did you appeared here?"),nl,
     write("there is a student right in front of you."),nl,
@@ -67,13 +66,18 @@ describe(dean_office) :-
     write("The dean is sitting at his desk, looking at you"),nl,
     write("You can try to talk to him"),nl.
 
-describe(corridor_room_102) :-
+describe(left_corridor) :-
     write("You are near room 102."),nl,
     write("There are many students here"),nl,
     write("You can go back to corridor near lecture 161"),nl.
 
 path(lecture_133, corridor).
 path(corridor, lecture_133).
+path(left_corridor, corridor_A).
+path(corridor_A, left_corridor).
+path(left_corridor,left_elevator).
+path(left_corridor, woman_toilet).
+path(woman_toilet, left_corridor).
 
 talk(student1):-
     i_am_at(lecture_133),

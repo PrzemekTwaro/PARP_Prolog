@@ -41,10 +41,10 @@ draw_map(basement):-
         write("                                 [lab 09]        [restroom]").
 
 draw_map(first_floor):-
-        write("                [left_elevator]                  [man_toilet]                                 [right_elevator]"),nl,nl,
-        write("[woman_toilet]--[left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]-----[right wing]--[woman_toilet]"),nl,nl,
-        write("                                                 [dean_office]").
-        
+        write("                [left_elevator]     [lecture_161]    [man_toilet]    [lecture_133]    [right_elevator]"),nl,nl,
+        write("[woman_toilet]--[left_corridor]-----[corridor_A]-----[corridor_B]----[corridor_C]-----[right_corridor]--[woman_toilet]"),nl,nl,
+        write("                                                     [dean_office]").
+
 show_map() :-
         current_floor(X),
         draw_map(X).
