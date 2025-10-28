@@ -26,10 +26,10 @@ describe(corridor_C) :-
 /* corrideor A*/
 describe(corridor_A) :-
     write("You are near lecture."),nl,
-    write("There are two students talking"),nl,
+    write("There are two students talking"),nl.
 
 /* right corridor */
-describe(woman_toilet) :- #right
+describe(woman_toilet) :- %right%
     write("You are in the woman toilet."),nl,
     write("You can check the cabin"),nl,
     write("You can leave the toilet"),nl.

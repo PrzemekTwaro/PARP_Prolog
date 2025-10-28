@@ -32,7 +32,7 @@ show_map() :-
         current_floor(X),
         draw_map(X).
 
-draw_map(ground_floor):- #TODO
+draw_map(ground_floor):- %TODO%
         write("[left_elevator]                                  [WRS]                     [right_elevator]"),nl,nl,
         write("[left_wing]-----[ugly_corridor]-----[corridor_B]----[corridor_C]---[chill zone]---[right wing]"),nl,nl,
         write("                                 [lab 09]        [restroom]").
