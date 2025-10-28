@@ -20,7 +20,8 @@ path(corridor_C,chill_zone).
 path(chill_zone,corridor_C).
 path(corridor_C,corridor_B).
 path(corridor_A,left_wing).
-
+path(corridor_C,restroom).
+path(restroom,corridor_C).
 
 
 draw_map(basement):-
@@ -29,7 +30,7 @@ draw_map(basement):-
         write("                                 [lab 09]        [restroom]").
 
 
-
+at(piece_of_paper,restroom).
 
 describe(left_elevator) :-
     write("You are in elevator"),nl,
@@ -87,8 +88,9 @@ talk(programists):-
     print_dialog("You: well...").
 
 talk(programists):-
-    i_am_at(desks).
-    waffle_task.
+    i_am_at(desks),
+    waffle_task,
+    print_dialog("You: gofry..."),nl.
 
 
 describe(chill_zone):-
@@ -163,3 +165,6 @@ talk(ted):-
 
 
 
+describe(restroom) :-
+    write("You had an urge. You enter the toilet."),nl.
+    

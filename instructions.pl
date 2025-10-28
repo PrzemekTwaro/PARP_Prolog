@@ -1,11 +1,14 @@
 :- dynamic i_am_at/1.
 :- dynamic current_floor/1.
-
+:- dynamic holding/1.
+:- dynamic at/2.
 
 look :-
-    i_am_at(Place),
-    describe(Place),
-    nl.
+        i_am_at(Place),
+        describe(Place),
+        nl,
+        notice_objects_at(Place),
+        nl.
 
 
 go(There) :-
@@ -29,5 +32,26 @@ show_map() :-
         current_floor(X),
         draw_map(X).
 
+take(X) :-
+        holding(X),
+        write('You''re already holding it!'),
+        !, nl.
 
+take(X) :-
+        i_am_at(Place),
+        at(X, Place),
+        retract(at(X, Place)),
+        assert(holding(X)),
+        write('OK.'),
+        !, nl.
 
+take(_) :-
+        write('I don''t see it here.'),
+        nl.
+
+notice_objects_at(Place) :-
+        at(X, Place),
+        write('There is a '), write(X), write(' here.'), nl,
+        fail.
+
+notice_objects_at(_).
