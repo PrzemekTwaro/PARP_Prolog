@@ -27,7 +27,7 @@ instructions :-
     write("talk(person) -> to talk to a person"),nl,
     write("show_respect -> to see how many respect points do you have"),nl,
     write("show_money -> to see how much money do you have"),nl,
-    write("show_map -> to see the map of the current floor (not implemented yet)"),nl.
+    write("show_map -> to see the map of the current floor (not implemented yet)"),nl. %TODO aktualizacja komend%
 
 intro.
 

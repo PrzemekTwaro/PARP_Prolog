@@ -2,9 +2,11 @@
 :- dynamic waffle_task/0.
 :- dynamic first_wrs_interaction/0.
 :- dynamic ted_doesnt_know_password/0.
+:- dynamic first_ted_interaction/0.
 
 first_wrs_interaction.
 ted_doesnt_know_password.
+first_ted_interaction.
 :-retractall(waffle_task).
 
 path(wrs,corridor_B).
@@ -25,7 +27,6 @@ path(restroom,corridor_C).
 path(corridor_B,corridor_A).
 path(chill_zone,right_wing).
 path(right_wing,chill_zone).
-
 path(right_wing,right_elevator).
 
 
@@ -80,7 +81,11 @@ describe(lab_09) :-
     write("What was his name...? Ted???").
 
 
-
+talk(programists):-
+    i_am_at(corridor_A),
+    waffle_task,
+    !,
+    print_dialog("You: gofry..."),nl.
 
 talk(programists):-
     i_am_at(corridor_A),
@@ -90,10 +95,7 @@ talk(programists):-
     print_dialog("Programists: ..."),nl,
     print_dialog("You: well...").
 
-talk(programists):-
-    i_am_at(desks),
-    waffle_task,
-    print_dialog("You: gofry..."),nl.
+
 
 
 describe(chill_zone):-
@@ -150,13 +152,25 @@ zed_talk_options :-
     true.
 
 
+
+
+
 talk(ted):-
     i_am_at(lab_09),
     ted_doesnt_know_password,
+    first_ted_interaction,
     print_dialog("You: Something wrong?"),nl,
     print_dialog("Ted: yeah i dont remember my password to the lab comp."),nl,
     print_dialog("You: ahhh thats bad. Dont you have that saved somewhere?"),nl,
-    print_dialog("Ted: i had it written on a small piece of paper but i have lost it.").
+    print_dialog("Ted: i had it written on a small piece of paper but i have lost it."),
+    retract(first_ted_interaction),
+    !.
+
+talk(ted):-
+    i_am_at(lab_09),
+    ted_doesnt_know_password,
+    print_dialog("Ted: Did you find it?"),nl,
+    print_dialog("Ted: Try!"),nl.
 
 talk(ted):-
     i_am_at(lab_09),
@@ -171,3 +185,14 @@ talk(ted):-
 describe(restroom) :-
     write("You had an urge. You enter the toilet."),nl.
     
+describe(right_wing) :-
+    write("You are in right wing"),nl.
+
+
+check(piece_of_paper) :-
+    holding(piece_of_paper),
+    !,
+    write("code is 123").
+
+check(_) :-
+    write("You don't have that item").
