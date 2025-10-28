@@ -42,7 +42,7 @@ draw_map(basement):-
 
 draw_map(first_floor):-
         write("                [left_elevator]     [lecture_161]    [man_toilet]    [lecture_133]    [right_elevator]"),nl,nl,
-        write("[woman_toilet]--[left_corridor]-----[corridor_A]-----[corridor_B]----[corridor_C]-----[right_corridor]--[woman_toilet]"),nl,nl,
+        write("[woman_toilet]--[left_corridor]-----[corridor_D]-----[corridor_E]----[corridor_F]-----[right_corridor]--[woman_toilet]"),nl,nl,
         write("                                                     [dean_office]").
 
 show_map() :-

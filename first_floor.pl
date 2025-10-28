@@ -9,7 +9,7 @@ describe(lecture_133) :-
     write("to do that type go(row_number)"),nl.
 
 /* corridor C*/
-describe(corridor_C) :-
+describe(corridor_F) :-
     write("You are at corridor."),nl,
     write("*Damnn i love the smell of EiTI"),nl,
     write("You can not go down the stairs from here."),nl,
@@ -29,7 +29,7 @@ describe(woman_toilet) :- %right%
 
 
 /* corridor B*/
-describe(corridor_B) :-
+describe(corridor_E) :-
     write("You are standing near the dean office"),nl,
     write("You can go to the boss room"),nl,
     write("You can go to the man toilet"),nl,
@@ -52,7 +52,7 @@ describe(dean_office) :-
     write("You can try to talk to him"),nl.
 
 /* corridor A*/
-describe(corridor_A) :-
+describe(corridor_D) :-
     write("You are at corridor."),nl,
     write("You can go to lecture 161"),nl.
 
@@ -64,23 +64,23 @@ describe(left_corridor) :-
 
 path(lecture_133, corridor).
 path(corridor, lecture_133).
-path(left_corridor, corridor_A).
-path(corridor_A, left_corridor).
+path(left_corridor, corridor_D).
+path(corridor_D, left_corridor).
 path(left_corridor,left_elevator).
 path(left_corridor, woman_toilet).
 path(woman_toilet, left_corridor).
-path(corridor_A, corridor_B).
-path(corridor_B, corridor_A).
-path(corridor_B, dean_office).
-path(dean_office, corridor_B).
-path(corridor_B, man_toilet).
-path(man_toilet, corridor_B).
-path(corridor_B, corridor_C).
-path(corridor_C, corridor_B).
-path(corridor_C, lecture_161).
-path(lecture_161, corridor_C).
-path(corridor_C, right_corridor).
-path(right_corridor, corridor_C).
+path(corridor_D, corridor_E).
+path(corridor_E, corridor_D).
+path(corridor_E, dean_office).
+path(dean_office, corridor_E).
+path(corridor_E, man_toilet).
+path(man_toilet, corridor_E).
+path(corridor_E, corridor_F).
+path(corridor_F, corridor_E).
+path(corridor_F, lecture_161).
+path(lecture_161, corridor_F).
+path(corridor_F, right_corridor).
+path(right_corridor, corridor_F).
 path(right_corridor, right_elevator).
 path(right_elevator, right_corridor).
 
