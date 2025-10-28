@@ -25,9 +25,10 @@ path(restroom,corridor_C).
 
 
 draw_map(basement):-
-        write("                                 [WRS]"),nl,nl,
+        write("[left_elevator]                                  [WRS]                     [right_elevator]"),nl,nl,
         write("[left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]---[chill zone]---[right wing]"),nl,nl,
         write("                                 [lab 09]        [restroom]").
+
 
 
 at(piece_of_paper,restroom).
