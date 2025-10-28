@@ -10,7 +10,7 @@ ted_doesnt_know_password.
 path(wrs,corridor_B).
 path(corridor_B,lab_09).
 path(left_wing,left_elevator).
-path(left_elevator,left_wing).
+
 path(left_wing,corridor_A).
 path(corridor_A,corridor_B).
 path(corridor_B,wrs).
@@ -22,6 +22,11 @@ path(corridor_C,corridor_B).
 path(corridor_A,left_wing).
 path(corridor_C,restroom).
 path(restroom,corridor_C).
+path(corridor_B,corridor_A).
+path(chill_zone,right_wing).
+path(right_wing,chill_zone).
+
+path(right_wing,right_elevator).
 
 
 
