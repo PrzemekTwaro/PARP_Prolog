@@ -31,8 +31,8 @@ talk() :-
 show_map() :-
         current_floor(X),
         draw_map(X).
-    
-draw_map(ground_floor):-
+
+draw_map(ground_floor):- #TODO
         write("[left_elevator]                                  [WRS]                     [right_elevator]"),nl,nl,
         write("[left_wing]-----[ugly_corridor]-----[corridor_B]----[corridor_C]---[chill zone]---[right wing]"),nl,nl,
         write("                                 [lab 09]        [restroom]").
@@ -41,6 +41,12 @@ draw_map(basement):-
         write("[left_elevator]                                  [WRS]                     [right_elevator]"),nl,nl,
         write("[left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]---[chill zone]---[right wing]"),nl,nl,
         write("                                 [lab 09]        [restroom]").
+
+draw_map(first_floor):-
+        write("                [left_elevator]                  [man_toilet]                                 [right_elevator]"),nl,nl,
+        write("[woman_toilet]--[left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]-----[right wing]--[woman_toilet]"),nl,nl,
+        write("                                                 [dean_office]").
+
 
 take(X) :-
         holding(X),
