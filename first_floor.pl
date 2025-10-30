@@ -1,3 +1,9 @@
+draw_map(first_floor) :-
+        write("                [left_elevator]     [lecture_161]    [man_toilet]    [lecture_133]    [right_elevator]"),nl,nl,
+        write("[woman_toilet]--[left_corridor]-----[corridor_D]-----[corridor_E]----[corridor_F]-----[right_corridor]--[woman_toilet]"),nl,nl,
+        write("                                                     [dean_office]").
+
+
 /* lecture 133 */
 
 describe(lecture_133) :-

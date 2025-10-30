@@ -3,6 +3,13 @@
 /* talked_to is used to mark thet there is no further dialog available for the given person*/
 :- dynamic talked_to/1.
 
+
+draw_map(ground_floor) :-
+        write("[left_elevator]                                                               [right_elevator]"),nl,nl,
+        write("[coatroom]-----------------------------[ugly_corridor]-------------------------[cisco_academy]"),nl,nl,
+        write("                                   [library]           [amplitron_club] [caffe]").
+
+
 /* Coatroom */
 
 describe(coatroom) :-
