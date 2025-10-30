@@ -184,7 +184,7 @@ talk(ted):-
 
 describe(restroom) :-
     write("You had an urge. You enter the toilet."),nl.
-    
+
 describe(right_wing) :-
     write("You are in right wing"),nl.
 

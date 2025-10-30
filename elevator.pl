@@ -1,7 +1,9 @@
-%ground_floor%
+/* ground_floor */
+
 floor(ugly_corridor,ground_floor).
 
-%basement%
+/* basement */
+
 floor(left_wing,basement).
 floor(corridor_A,basement).
 floor(corridor_B,basement).
@@ -14,7 +16,8 @@ floor(restroom,basement).
 floor(left_elevator, none).
 floor(right_elevator, none).
 
-%first_floor%
+/* first_floor */
+
 floor(left_corridor, first_floor).
 floor(woman_toilet, first_floor).
 floor(corridor_D, first_floor).

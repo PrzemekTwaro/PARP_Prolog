@@ -8,7 +8,8 @@ describe(lecture_133) :-
     write("...or you can check rows in the room"),nl,
     write("to do that type go(row_number)"),nl.
 
-/* corridor C*/
+/* corridor C */
+
 describe(corridor_F) :-
     write("You are at corridor."),nl,
     write("*Damnn i love the smell of EiTI"),nl,
@@ -22,13 +23,15 @@ describe(corridor_F) :-
 
 
 /* right corridor */
+
 describe(woman_toilet) :- %right%
     write("You are in the woman toilet."),nl,
     write("You can check the cabin"),nl,
     write("You can leave the toilet"),nl.
 
 
-/* corridor B*/
+/* corridor B */
+
 describe(corridor_E) :-
     write("You are standing near the dean office"),nl,
     write("You can go to the boss room"),nl,
@@ -46,17 +49,20 @@ describe(man_toilet) :-
 
 
 /* dean office */
+
 describe(dean_office) :-
     write("You are in the dean office."),nl,
     write("The dean is sitting at his desk, looking at you"),nl,
     write("You can try to talk to him"),nl.
 
 /* corridor A*/
+
 describe(corridor_D) :-
     write("You are at corridor."),nl,
     write("You can go to lecture 161"),nl.
 
 /* left corridor */
+
 describe(left_corridor) :-
     write("You are near room 102."),nl,
     write("There are many students here"),nl,
