@@ -1,30 +1,30 @@
 %ground_floor%
-flor(ugly_corridor,ground_floor).
+floor(ugly_corridor,ground_floor).
 
 %basement%
-flor(left_wing,basement).
-flor(corridor_A,basement).
-flor(corridor_B,basement).
-flor(corridor_C,basement).
-flor(wrs,basement).
-flor(lab_09,basement).
-flor(chill_zone,basement).
-flor(right_wing,basement).
-flor(restroom,basement).
-flor(left_elevator, none).
-flor(right_elevator, none).
+floor(left_wing,basement).
+floor(corridor_A,basement).
+floor(corridor_B,basement).
+floor(corridor_C,basement).
+floor(wrs,basement).
+floor(lab_09,basement).
+floor(chill_zone,basement).
+floor(right_wing,basement).
+floor(restroom,basement).
+floor(left_elevator, none).
+floor(right_elevator, none).
 
 %first_floor%
-flor(left_corridor, first_floor).
-flor(woman_toilet, first_floor).
-flor(corridor_D, first_floor).
-flor(dean_office, first_floor).
-flor(corridor_E, first_floor).
-flor(man_toilet, first_floor).
-flor(corridor_F, first_floor).
-flor(lecture_161, first_floor).
-flor(lecture_133, first_floor).
-flor(right_corridor, first_floor).
+floor(left_corridor, first_floor).
+floor(woman_toilet, first_floor).
+floor(corridor_D, first_floor).
+floor(dean_office, first_floor).
+floor(corridor_E, first_floor).
+floor(man_toilet, first_floor).
+floor(corridor_F, first_floor).
+floor(lecture_161, first_floor).
+floor(lecture_133, first_floor).
+floor(right_corridor, first_floor).
 
 
 

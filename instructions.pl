@@ -14,7 +14,7 @@ look :-
 go(There) :-
     i_am_at(Here),
     path(Here, There),
-    flor(There, Floor),
+    floor(There, Floor),
     retract(i_am_at(Here)),
     assert(i_am_at(There)),
     retract(current_floor(_)),
