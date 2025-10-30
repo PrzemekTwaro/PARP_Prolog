@@ -1,7 +1,7 @@
 :- dynamic i_am_at/1.
 :- dynamic current_floor/1.
 :- dynamic holding/1.
-:- dynamic at/2.
+:- dynamic object_at/2.
 
 look :-
         i_am_at(Place),
@@ -56,8 +56,8 @@ take(X) :-
 
 take(X) :-
         i_am_at(Place),
-        at(X, Place),
-        retract(at(X, Place)),
+        object_at(X, Place),
+        retract(object_at(X, Place)),
         assert(holding(X)),
         write("OK."),
         !, nl.
@@ -67,7 +67,7 @@ take(_) :-
         nl.
 
 notice_objects_at(Place) :-
-        at(X, Place),
+        object_at(X, Place),
         write("There is a "), write(X), write(" here."), nl,
         fail.
 
@@ -78,7 +78,7 @@ drop(X) :-
         holding(X),
         i_am_at(Place),
         retract(holding(X)),
-        assert(at(X, Place)),
+        assert(object_at(X, Place)),
         write("OK."),
         !, nl.
 

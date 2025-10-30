@@ -34,7 +34,7 @@ path(right_wing,right_elevator).
 
 
 
-at(piece_of_paper,restroom).
+object_at(piece_of_paper,restroom).
 
 describe(left_elevator) :-
     write("You are in elevator"),nl,
