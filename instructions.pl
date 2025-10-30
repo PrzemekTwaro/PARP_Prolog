@@ -31,9 +31,9 @@ talk() :-
 
 
 draw_map(ground_floor):- %TODO%
-        write("[left_elevator]                                  [WRS]                     [right_elevator]"),nl,nl,
-        write("[left_wing]-----[ugly_corridor]-----[corridor_B]----[corridor_C]---[chill zone]---[right wing]"),nl,nl,
-        write("                                 [lab 09]        [restroom]").
+        write("[left_elevator]                                                               [right_elevator]"),nl,nl,
+        write("[coatroom]-----------------------------[ugly_corridor]-------------------------[cisco_academy]"),nl,nl,
+        write("                                   [library]           [amplitron_club] [caffe]").
 
 draw_map(basement):-
         write("[left_elevator]                  [WRS]                                         [right_elevator]"),nl,nl,
