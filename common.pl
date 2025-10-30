@@ -1,6 +1,7 @@
 :- multifile describe/1.
 :- multifile path/2.
 :- multifile talk/1.
+:- multifile floor/2.
 
 :-[respect].
 :-[money].

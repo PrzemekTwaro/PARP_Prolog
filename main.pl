@@ -6,7 +6,7 @@
 :-[instructions].
 :-[first_floor].
 :-[floor_28].
-:-retractall(waffle_task), retractall(i_am_at(_)),retractall(current_floor(_)).
+:-retractall(waffle_task), retractall(i_am_at(_)).
 respect(0).
 money(200).
 
@@ -27,7 +27,7 @@ instructions :-
     write("talk(person) -> to talk to a person"),nl,
     write("show_respect -> to see how many respect points do you have"),nl,
     write("show_money -> to see how much money do you have"),nl,
-    write("show_map -> to see the map of the current floor (not implemented yet)"),nl. 
+    write("show_map -> to see the map of the current floor (not implemented yet)"),nl.
 
 intro.
 
@@ -37,5 +37,4 @@ start :-
     intro,
     write("---------------------------------------------------------------------"),nl,
     assert(i_am_at(left_wing)),
-    assert(current_floor(basement)),
     look.
