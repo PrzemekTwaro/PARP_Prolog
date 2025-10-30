@@ -1,5 +1,5 @@
 :-[common].
-:-[elevator].
+:-[elevators].
 :-[ground_floor].
 
 :-[basement].
@@ -36,5 +36,5 @@ start :-
     instructions,
     intro,
     write("---------------------------------------------------------------------"),nl,
-    assert(i_am_at(left_wing)),
+    assert(i_am_at(ugly_corridor)),
     look.

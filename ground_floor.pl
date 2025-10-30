@@ -17,6 +17,7 @@ floor(coatroom, ground_floor).
 describe(coatroom) :-
     write("You stand in front of the coatroom."), nl,
     write("There is an ugly_corridor to your left."), nl,
+    write("You can go to the left_elevator from here."), nl,
     write("Your friend Jack is coming your way."), nl.
 
 talk(jack) :-
@@ -32,7 +33,6 @@ describe(ugly_corridor) :-
     write("You're in the ugly_corridor."), nl,
     write("It ends with a coatroom on one side, and with a cisco_academy on the other side."), nl,
     write("You can go to the library from here."), nl,
-    write("There is an elevator."), nl,
     write("It shows it's on the 28th floor... *Hmmm... weird...*"), nl,
     write("*Damn. Being here makes me depressed...*"), nl,
     write("You see a group of first year students sweating about ARKO x86 kolos."), nl,
@@ -100,6 +100,7 @@ floor(cisco_academy, ground_floor).
 describe(cisco_academy) :-
     write("You're by the cisco_academy."), nl,
     write("There is an ugly_corridor to your right."), nl,
+    write("You can go to the right_elevator from here."), nl,
     write("Nothing interesting here..."), nl.
 
 
@@ -149,7 +150,6 @@ talk(librarian) :-
 
 path(coatroom, ugly_corridor).
 path(ugly_corridor, coatroom).
-
 
 path(ugly_corridor, caffe).
 path(caffe, ugly_corridor).
