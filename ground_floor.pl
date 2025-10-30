@@ -12,6 +12,8 @@ draw_map(ground_floor) :-
 
 /* Coatroom */
 
+floor(coatroom, ground_floor).
+
 describe(coatroom) :-
     write("You stand in front of the coatroom."), nl,
     write("There is an ugly_corridor to your left."), nl,
@@ -23,6 +25,8 @@ talk(jack) :-
     print_dialog("Jack: I need coffe..."), nl.
 
 /* Ugly corridor */
+
+floor(ugly_corridor, ground_floor).
 
 describe(ugly_corridor) :-
     write("You're in the ugly_corridor."), nl,
@@ -36,6 +40,8 @@ describe(ugly_corridor) :-
     write("*Should I get some food?*"), nl.
 
 /* Caffe */
+
+floor(caffe, ground_floor).
 
 describe(caffe) :-
     write("You're in the caffe."), nl,
@@ -79,6 +85,8 @@ talk(mark) :-
 
 /* Amplitron Club */
 
+floor(amplitron_club, ground_floor).
+
 describe(amplitron_club) :-
     write("You're in amplitron_club."), nl,
     write("There is a door to ugly_corridor."), nl,
@@ -87,6 +95,8 @@ describe(amplitron_club) :-
 
 /* CISCO Academy */
 
+floor(cisco_academy, ground_floor).
+
 describe(cisco_academy) :-
     write("You're by the cisco_academy."), nl,
     write("There is an ugly_corridor to your right."), nl,
@@ -94,6 +104,8 @@ describe(cisco_academy) :-
 
 
 /* Library */
+
+floor(library, ground_floor).
 
 describe(library) :-
     write("You're in the library."), nl,

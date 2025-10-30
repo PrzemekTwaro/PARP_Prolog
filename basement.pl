@@ -4,6 +4,18 @@
 :- dynamic ted_doesnt_know_password/0.
 :- dynamic first_ted_interaction/0.
 
+floor(left_wing,basement).
+floor(corridor_A,basement).
+floor(corridor_B,basement).
+floor(corridor_C,basement).
+floor(wrs,basement).
+floor(lab_09,basement).
+floor(chill_zone,basement).
+floor(right_wing,basement).
+floor(restroom,basement).
+floor(left_elevator, none).
+floor(right_elevator, none).
+
 
 draw_map(basement) :-
         write("[left_elevator]                  [WRS]                                         [right_elevator]"),nl,nl,

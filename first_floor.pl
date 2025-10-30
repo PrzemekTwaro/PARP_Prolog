@@ -4,7 +4,12 @@ draw_map(first_floor) :-
         write("                                                     [dean_office]").
 
 
+floor(lecture_161, first_floor).
+floor(right_corridor, first_floor).
+
 /* lecture 133 */
+
+floor(lecture_133, first_floor).
 
 describe(lecture_133) :-
     write("You are at lecture. How did you appeared here?"),nl,
@@ -14,7 +19,9 @@ describe(lecture_133) :-
     write("...or you can check rows in the room"),nl,
     write("to do that type go(row_number)"),nl.
 
-/* corridor C */
+/* corridor F */
+
+floor(corridor_F, first_floor).
 
 describe(corridor_F) :-
     write("You are at corridor."),nl,
@@ -28,7 +35,9 @@ describe(corridor_F) :-
     write("Guy with a hat is looking at you"),nl.
 
 
-/* right corridor */
+/* woman toilet */
+
+floor(woman_toilet, first_floor).
 
 describe(woman_toilet) :- %right%
     write("You are in the woman toilet."),nl,
@@ -36,7 +45,9 @@ describe(woman_toilet) :- %right%
     write("You can leave the toilet"),nl.
 
 
-/* corridor B */
+/* corridor E */
+
+floor(corridor_E, first_floor).
 
 describe(corridor_E) :-
     write("You are standing near the dean office"),nl,
@@ -47,6 +58,10 @@ describe(corridor_E) :-
     write("You see one student nearby"),nl.
 
 
+/* Man toilet */
+
+floor(man_toilet, first_floor).
+
 describe(man_toilet) :-
     write("You see 4 guys minding their business, interact with them"),nl,
     write("You can use the cabin"),nl,
@@ -56,18 +71,24 @@ describe(man_toilet) :-
 
 /* dean office */
 
+floor(dean_office, first_floor).
+
 describe(dean_office) :-
     write("You are in the dean office."),nl,
     write("The dean is sitting at his desk, looking at you"),nl,
     write("You can try to talk to him"),nl.
 
-/* corridor A*/
+/* corridor D*/
+
+floor(corridor_D, first_floor).
 
 describe(corridor_D) :-
     write("You are at corridor."),nl,
     write("You can go to lecture 161"),nl.
 
 /* left corridor */
+
+floor(left_corridor, first_floor).
 
 describe(left_corridor) :-
     write("You are near room 102."),nl,
