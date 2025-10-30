@@ -51,7 +51,7 @@ show_map() :-
 
 take(X) :-
         holding(X),
-        write('You''re already holding it!'),
+        write("You're already holding it!"),
         !, nl.
 
 take(X) :-
@@ -59,16 +59,16 @@ take(X) :-
         at(X, Place),
         retract(at(X, Place)),
         assert(holding(X)),
-        write('OK.'),
+        write("OK."),
         !, nl.
 
 take(_) :-
-        write('I don''t see it here.'),
+        write("I don't see it here."),
         nl.
 
 notice_objects_at(Place) :-
         at(X, Place),
-        write('There is a '), write(X), write(' here.'), nl,
+        write("There is a "), write(X), write(" here."), nl,
         fail.
 
 notice_objects_at(_).
@@ -79,9 +79,9 @@ drop(X) :-
         i_am_at(Place),
         retract(holding(X)),
         assert(at(X, Place)),
-        write('OK.'),
+        write("OK."),
         !, nl.
 
 drop(_) :-
-        write('You aren''t holding it!'),
+        write("You aren't holding it!"),
         nl.

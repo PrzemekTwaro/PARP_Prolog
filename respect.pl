@@ -2,9 +2,9 @@
 
 show_respect :-
     respect(X),
-    write('You have '),
+    write("You have "),
     write(X),
-    write(' respect points'),
+    write(" respect points"),
     nl.
 
 add_respect(R) :-
@@ -12,14 +12,14 @@ add_respect(R) :-
     retract(respect(X)),
     B is X + R,
     assert(respect(B)),
-    write('You have '),
+    write("You have "),
     ( R > 0 ->
-        write('gained '),
+        write("gained "),
         write(R)
     ;
-        write('lost '),
+        write("lost "),
         Rmin is 0 - R,
         write(Rmin)
     ),
-    write(' respect points!'),
+    write(" respect points!"),
     nl.

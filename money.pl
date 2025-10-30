@@ -2,9 +2,9 @@
 
 show_money :-
     money(X),
-    write('You have '),
+    write("You have "),
     write(X),
-    write(' zl.'),
+    write(" zl."),
     nl.
 
 spend_money(R) :-
@@ -15,8 +15,8 @@ spend_money(R) :-
         ;
         retract(money(X)),
         assert(money(B)),
-        write('You have spent '),
+        write("You have spent "),
         write(R),
-        write(' zl'),
+        write(" zl"),
         nl
     ).
