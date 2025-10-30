@@ -20,7 +20,7 @@ talk(jack) :-
 describe(ugly_corridor) :-
     write("You're in the ugly_corridor."), nl,
     write("It ends with a coatroom on one side, and with a cisco_academy on the other side."), nl,
-    write("You can go to the library or wrs_room from here."), nl,
+    write("You can go to the library from here."), nl,
     write("There is an elevator."), nl,
     write("It shows it's on the 28th floor... *Hmmm... weird...*"), nl,
     write("*Damn. Being here makes me depressed...*"), nl,
@@ -126,13 +126,6 @@ talk(librarian) :-
         print_dialog(Final_2), nl
     ).
 
-/* WRS room */
-
-describe(wrs_room) :-
-    write("You're in the wrs_room."), nl,
-    write("There is a door to ugly_corridor."), nl,
-    write("..."), nl.
-
 /* Paths */
 
 path(coatroom, ugly_corridor).
@@ -150,6 +143,3 @@ path(cisco_academy, ugly_corridor).
 
 path(ugly_corridor, library).
 path(library, ugly_corridor).
-
-path(ugly_corridor, wrs_room).
-path(wrs_room, ugly_corridor).
