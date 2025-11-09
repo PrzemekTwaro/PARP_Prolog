@@ -95,6 +95,10 @@ describe(left_corridor) :-
     write("There are many students here"),nl,
     write("You can go back to corridor near lecture 161"),nl.
 
+describe(right_corridor) :-
+/*TO DO*/
+    write("xd"),nl.
+
 path(lecture_133, corridor).
 path(corridor, lecture_133).
 path(left_corridor, corridor_D).

@@ -6,7 +6,7 @@
 :-[instructions].
 :-[first_floor].
 :-[floor_28].
-:-retractall(waffle_task), retractall(i_am_at(_)).
+:- retractall(i_am_at(_)).
 respect(0).
 money(200).
 
@@ -36,5 +36,5 @@ start :-
     instructions,
     intro,
     write("---------------------------------------------------------------------"),nl,
-    assert(i_am_at(ugly_corridor)),
+    assert(i_am_at(corridor_B)),
     look.

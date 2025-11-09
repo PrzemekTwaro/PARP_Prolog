@@ -3,7 +3,9 @@
 :- dynamic first_wrs_interaction/0.
 :- dynamic ted_doesnt_know_password/0.
 :- dynamic first_ted_interaction/0.
+:- dynamic waffle_task_done/0.
 
+:- retractall(ted_knows_passowrd), retractall(waffle_task).
 floor(left_wing,basement).
 floor(corridor_A,basement).
 floor(corridor_B,basement).
@@ -26,7 +28,7 @@ draw_map(basement) :-
 first_wrs_interaction.
 ted_doesnt_know_password.
 first_ted_interaction.
-:-retractall(waffle_task).
+
 
 path(wrs,corridor_B).
 path(corridor_B,lab_09).
@@ -93,11 +95,16 @@ describe(wrs) :-
     write("You are in wrs").
 
 describe(lab_09) :-
+    first_ted_interaction,
     write("Entering this room you constantly hear the sound of buttons on keybord"),nl,
     write("Everyone is writing code in total focus"),nl,
     write("There is one person who looks diffrent."),nl,
     write("ah... new guy. Poor man, seems that he doesnt know what to do."),nl,
-    write("What was his name...? Ted???").
+    write("What was his name...? Ted???"),
+    !.
+
+describe(lab_09) :-
+    write("You enter lab_09"),nl.
 
 
 talk(programists):-
@@ -130,35 +137,26 @@ talk(zed):-
     ;
     print_dialog("Zed: Yoooo man."),nl),
     zed_talk_options,nl,
-    choose(Y),nl,
+    write("Pick one: "),nl,
+    read(Y),nl,
     (   Y = 1 ->
     (
         print_dialog("Whats the weather?"), nl,
-        wait_dialog(),
+        print_dialog(""),
         print_dialog("its sunny outside.")
     )
     ;   Y = 2 ->
     (
         print_dialog("Problem?"), nl,
-        wait_dialog(),
+        print_dialog(""),
         print_dialog("wanna fight?")
     )
     ;   (
         print_dialog("Do you know where can i find ingredients for waffles?"), nl,
-        wait_dialog(),
+        print_dialog(""),
         print_dialog("yeah its in room 166"), nl
     )
     ).
-
-
-wait_dialog() :-
-    read_line_to_codes(user_input, _).
-
-choose(X) :-
-    write("Pick one: "),nl,
-    read(X).
-
-
 
 
 zed_talk_options :-
@@ -167,8 +165,8 @@ zed_talk_options :-
     (   waffle_task ->
         write("3.Do you know where can i find ingredients for waffles?"), nl
     ;   true
-    ),
-    true.
+    ).
+    
 
 
 
@@ -189,16 +187,90 @@ talk(ted):-
     i_am_at(lab_09),
     ted_doesnt_know_password,
     print_dialog("Ted: Did you find it?"),nl,
-    print_dialog("Ted: Try!"),nl.
+    print_dialog("Ted: Try!"),nl,
+    print_dialog("Type password(without '.' on end): "),
+    read_line_to_string(user_input, Password),
+    try_log_in_to_ted_computer(Password),
+    !.
 
-talk(ted):-
+
+talk(ted) :-
     i_am_at(lab_09),
-    print_dialog("Ted: oh you my friend"),nl,
-    print_dialog("Ted: oh you my friend"),nl,
-    print_dialog("Ted: oh you my friend"),nl,
-    print_dialog("Ted: oh you my friend"),nl.
+    print_dialog("Ted: fffff"), nl,
+    print_dialog("Ted: oh you my friend"), nl,
+    print_dialog("Ted: oh you my friend"), nl,
+    print_dialog("Ted: oh you my friend"), nl,
+    print_dialog("d"), nl,
+    ted_talking_options,
+    read(Choice), nl,
+
+    (  (Choice = 4, waffle_task_done) ->
+        print_dialog("You: Wanna eat some waffles?"), nl,
+        print_dialog("Ted: oh i love waffles"), nl,
+        !  
+    ;  Choice = 1 ->
+        print_dialog("You: yeah"), nl
+    ; Choice = 2 ->
+        print_dialog("You: ok"), nl
+    ; Choice = 3 ->
+        print_dialog("You: nice"),nl
+    ;
+        print_dialog("Ted: Dont you have anything to add?"),nl,
+        print_dialog("Ted: then i will continue... Where did i ended? hmm"),nl
+    ),
+
+    ted_talking_more(3),
+    true.
 
 
+ted_talking_more(X) :-
+    X > 0,
+    print_dialog("Ted: a"),nl,
+    print_dialog("Ted: b"),nl,
+    print_dialog("Ted: c"),nl,
+    print_dialog("Ted: oh you my friend"),nl,
+    ted_talking_options,
+    read(Choice), nl,
+
+    (  (Choice = 4, waffle_task_done) ->
+        print_dialog("You: Wanna eat some waffles?"), nl,
+        print_dialog("Ted: oh i love waffles"), nl,
+        !  
+    ;  Choice = 1 ->
+        print_dialog("You: yeah"), nl
+    ; Choice = 2 ->
+        print_dialog("You: ok"), nl
+    ; Choice = 3 ->
+        print_dialog("You: nice"),nl
+    ;
+        print_dialog("Ted: Dont you have anything to add?"),nl,
+        print_dialog("Ted: then i will continue... Where did i ended? hmm"),nl
+    ),
+
+    X1 is X-1, 
+    ted_talking_more(X1).
+
+ted_talking_more(0) :-
+    print_dialog("You: I have to go"),nl.
+
+ted_talking_options() :-
+    write("1. yeah"),nl,
+    write("2. ok"), nl,
+    write("3. nice"),nl,
+    (waffle_task_done->
+    write("4. Wanna eat some waffles?"),nl
+    ; true).
+
+try_log_in_to_ted_computer(Pass):-
+
+    Pass=="1234ABC",
+    write("You succesfully loged into computed"),
+    retractall(ted_doesnt_know_password),
+    assert(ted_knows_passowrd).
+
+
+try_log_in_to_ted_computer(_):-
+    write("Wrong password").
 
 
 describe(restroom) :-
