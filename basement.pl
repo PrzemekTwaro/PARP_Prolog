@@ -4,6 +4,8 @@
 :- dynamic ted_doesnt_know_password/0.
 :- dynamic first_ted_interaction/0.
 :- dynamic waffle_task_done/0.
+:- dynamic object_at/2.
+:- multifile object_at/2.
 
 :- retractall(ted_knows_passowrd), retractall(waffle_task).
 floor(left_wing,basement).
@@ -166,7 +168,7 @@ zed_talk_options :-
         write("3.Do you know where can i find ingredients for waffles?"), nl
     ;   true
     ).
-    
+
 
 
 
@@ -207,7 +209,7 @@ talk(ted) :-
     (  (Choice = 4, waffle_task_done) ->
         print_dialog("You: Wanna eat some waffles?"), nl,
         print_dialog("Ted: oh i love waffles"), nl,
-        !  
+        !
     ;  Choice = 1 ->
         print_dialog("You: yeah"), nl
     ; Choice = 2 ->
@@ -235,7 +237,7 @@ ted_talking_more(X) :-
     (  (Choice = 4, waffle_task_done) ->
         print_dialog("You: Wanna eat some waffles?"), nl,
         print_dialog("Ted: oh i love waffles"), nl,
-        !  
+        !
     ;  Choice = 1 ->
         print_dialog("You: yeah"), nl
     ; Choice = 2 ->
@@ -247,7 +249,7 @@ ted_talking_more(X) :-
         print_dialog("Ted: then i will continue... Where did i ended? hmm"),nl
     ),
 
-    X1 is X-1, 
+    X1 is X-1,
     ted_talking_more(X1).
 
 ted_talking_more(0) :-

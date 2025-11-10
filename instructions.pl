@@ -1,6 +1,7 @@
 :- dynamic i_am_at/1.
 :- dynamic holding/1.
 :- dynamic object_at/2.
+:- multifile object_at/2.
 
 look :-
         i_am_at(Place),
@@ -9,10 +10,22 @@ look :-
         notice_objects_at(Place),
         nl.
 
+can_enter(dean_office) :-
+    respect(X),
+    X >= 100,
+    !.
+can_enter(dean_office) :-
+    write("The secretary stops you."), nl,
+    write("You need at least 100 respect points to enter the dean's office."), nl,!,
+    fail.
+
+
+can_enter(_).
 
 go(There) :-
     i_am_at(Here),
     path(Here, There),
+    can_enter(There),
     retract(i_am_at(Here)),
     assert(i_am_at(There)),
     !, look.
