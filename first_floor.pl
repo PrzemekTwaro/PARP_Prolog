@@ -1,18 +1,18 @@
 :- dynamic beginning/1.
 :- dynamic talked_to/1.
 :- dynamic i_am_at/1.
+:- dynamic object_at/2.
+:- multifile object_at/2.
 
-path(lecture_133, corridor).
-path(corridor, lecture_133).
+path(lecture_133, corridor_F).
+path(corridor_F, lecture_133).
 path(left_corridor, corridor_D).
 path(corridor_D, left_corridor).
 path(left_corridor,left_elevator).
 path(left_corridor, woman_toilet).
 path(woman_toilet, left_corridor).
-path(first_cabin, woman_toilet).
-path(woman_toilet, first_cabin).
-path(second_cabin, woman_toilet).
-path(woman_toilet, second_cabin).
+path(corridor_D, lecture_161).
+path(lecture_161, corridor_D).
 path(corridor_D, corridor_E).
 path(corridor_E, corridor_D).
 path(corridor_E, dean_office).
@@ -21,8 +21,7 @@ path(corridor_E, man_toilet).
 path(man_toilet, corridor_E).
 path(corridor_E, corridor_F).
 path(corridor_F, corridor_E).
-path(corridor_F, lecture_161).
-path(lecture_161, corridor_F).
+
 path(corridor_F, right_corridor).
 path(right_corridor, corridor_F).
 path(right_corridor, right_elevator).
@@ -41,6 +40,9 @@ floor(right_corridor, first_floor).
 /* lecture 133 */
 
 floor(lecture_133, first_floor).
+
+object_at(phone_charger, lecture_133).
+object_at(money_banknote, lecture_133).
 
 describe(lecture_133) :-
     \+ beginning(lecture_133),!,
@@ -61,17 +63,18 @@ describe(lecture_133):-
     write("There are still some students in the room."),nl,
     write("there is a student right in front of you."),nl,
     write("You can leave  or stay here and die from boredom"),nl,
-    write("...or you can check rows in the room"),nl,
-    write("to do that type go(row_number)"),nl.
+    write("...or you can check rows in the room"),nl.
 
 
-talk(student1):-
+
+talk(student_133):-
     i_am_at(lecture_133),
-    print_dialog("Student1: You know what, I think I'm done with this class."), nl,
-    print_dialog("Student1: The professor is so boring, most people can't take it anymore."), nl,
+    print_dialog("Student: You know what, I think I'm done with this class."), nl,
+    print_dialog("Student: The professor is so boring, most people can't take it anymore."), nl,
     print_dialog("You: Yeah, I totally agree with you."), nl,
     print_dialog("You: Bro i got this weird message from our faculty, look"),nl,
-    print_dialog("Student1: oh damn, start searching for money right now!"),nl.
+    print_dialog("Student: oh damn, start searching for money right now!"),nl.
+
 
 /* corridor F */
 
@@ -110,6 +113,16 @@ talk(girls_group):-
     read(_Year),nl,
     print_dialog("Girls: pfff get out of here"),nl.
 
+talk(big_head_monument):-
+    i_am_at(corridor_F),
+    write("Student with a hat approaches you"),nl,
+    print_dialog("Hat_guy:You know that if you kiss the monument in the forehead.."), nl,
+    print_dialog("Big Head Monument: ..."), nl,
+    print_dialog("Hat_guy: you will do great on your next exam "), nl,
+    print_dialog("You: ehhhh, what a bullshit"), nl,
+    print_dialog("Hat_guy: hehe (started vanishing) "), nl.
+
+
 /* woman toilet left */
 
 floor(woman_toilet, first_floor).
@@ -133,8 +146,7 @@ talk(cabin_occupant):-
     print_dialog("Cabin occupant: Ughh, forever..."),nl,
     print_dialog("Cabin occupant: take it and get out of here!"),nl,
     write("You received a toilet paper"),nl,
-    assert(holding(toilet_paper)),
-
+    assert(holding(toilet_paper)),nl,
     assert(talked_to(cabin_occupant)),
     print_dialog("You: thank youu girl"),nl.
 
@@ -144,12 +156,22 @@ floor(corridor_E, first_floor).
 
 describe(corridor_E) :-
     write("You are standing near the dean office"),nl,
-    write("You can go to the boss room"),nl,
     write("You can go to the man toilet"),nl,
-    write("You can go back to corridor"),nl,
-    write("You can go to the lecture 161"),nl,
-    write("You see one student nearby"),nl.
+    write("You can go back to corridor_F"),nl,
+    write("You can go to the corridor_E"),nl,
+    write("You see student with glasses nearby"),nl.
 
+talk(student):-
+    talked_to(student),
+    print_dialog("Student: hey bro, have a nice day!"),!.
+
+talk(student):-
+    i_am_at(corridor_E),
+    print_dialog("You: The dean's office is closed, do you know when it will open?"),nl,
+    print_dialog("Student: Listen carefully if you want to get in there tonight."),nl,
+    print_dialog("Student: You need to make some friends and by friends i mean respect"),nl,
+    print_dialog("Student: or start screaming 'Szanowna Magnificiencjo' in front of the dean's office"),nl,
+    print_dialog("You: thanks for the tip!"),nl.
 
 /* Man toilet */
 
@@ -157,13 +179,37 @@ floor(man_toilet, first_floor).
 
 describe(man_toilet) :-
     write("You see group of guys minding their business, interact with them"),nl,
-    write("You see someone is standing in the queue to cabin"),nl,
-    write("You can use the urinal"),nl.
+    write("You see freshman is standing in the queue to cabin"),nl.
 
 
 talk(guys_group):-
     talked_to(guys_group),
     print_dialog("Guys: bro dont block others, we have the urge"),!.
+
+talk(freshman):-
+    talked_to(freshman),
+    print_dialog("Freshman: You are a real savior!"),nl,
+    !.
+
+talk(freshman):-
+    i_am_at(man_toilet),
+    print_dialog("Frehman: Do you have paper?"),nl,
+    print_dialog("Freshman: I NEED IT please help me"),nl,
+    ( holding(toilet_paper) ->
+        (
+            print_dialog("You: here take it"),nl,
+            print_dialog("Freshman: THANK YOU SO MUCH BRO"),nl,
+            retract(holding(toilet_paper)),
+            assert(talked_to(freshman)),
+            add_respect(10)
+        )
+    ;
+        (
+            print_dialog("You: sorry i dont have any"),nl,
+            print_dialog("Freshman: ....... i will shit myself"),nl
+        )
+    ).
+
 
 talk(guys_group):-
     i_am_at(man_toilet),
@@ -208,24 +254,134 @@ floor(dean_office, first_floor).
 describe(dean_office) :-
     write("You are in the dean office."),nl,
     write("The dean is sitting at his desk, looking at you"),nl,
-    write("You can try to talk to him"),nl.
+    write("You can try talk to him"),nl.
 
 /* corridor D*/
 
 floor(corridor_D, first_floor).
 
+floor(corridor_D, first_floor).
+
 describe(corridor_D) :-
-    write("You are at corridor."),nl,
-    write("You can go to lecture 161"),nl.
+    write("You are at corridor_D."), nl,
+    write("You can go to lecture 161"), nl,
+    write("There is a student sitting on the bench"), nl.
 
-/* left corridor */
+talk(bench_student) :-
+    talked_to(bench_student),
+    print_dialog("Student: give me some peace bro"), nl, !.
 
+talk(bench_student) :-
+    i_am_at(corridor_D),
+    print_dialog("Student: WATEER WATER"), nl,
+    print_dialog("You: what happened"), nl,
+    print_dialog("Student: I had the BEST party in my life"), nl,
+    print_dialog("Student: but right now i have a hangover"), nl,
+    print_dialog("Student: pls give me some water"), nl,
+    ( holding(water_bottle) ->
+        (
+            print_dialog("You: here you go bro"), nl,
+            print_dialog("Student: THANK YOU "), nl,
+            print_dialog("Student: here take this"), nl,
+            write("You get bag of flour"), nl,
+            assert(holding(bag_of_flour)), nl,
+            retract(holding(water_bottle)),
+            assert(talked_to(bench_student)),
+            add_respect(10)
+        )
+    ;
+        (
+            print_dialog("You: sorry i dont have any"), nl,
+            print_dialog("Student: Sahara damn... i will die here"), nl
+        )
+    ).
+
+% lecture 161
+floor(lecture_161, first_floor).
+
+describe(lecture_161) :-
+    write("You are in lecture 161."), nl,
+    write("There is a girl near the door"), nl,
+    write("You can go back to corridor_F"), nl.
+
+talk(girl_161) :-
+    talked_to(girl_161),
+    print_dialog("Girl: it was a pleasure doing business with you"), nl, !.
+
+talk(girl_161) :-
+    i_am_at(lecture_161),
+    print_dialog("Girl: psss do you have a phone charger"), nl,
+    print_dialog("You: maybe..."), nl,
+    print_dialog("Girl: I really need it, my battery is dying"), nl,
+    print_dialog("Girl: My firm is making the best hooch in the city but i cant call my clients without my phone"), nl,
+    print_dialog("Girl: dont fuck with me"), nl,
+    print_dialog("You: chill I will check my bag"),nl,
+    ( holding(phone_charger) ->
+        (
+            print_dialog("You: here you go"), nl,
+            print_dialog("Girl: nice lets make some money"), nl,
+            add_respect(10)
+        )
+    ;
+        (
+            print_dialog("You: sorry no can do"),nl,
+            print_dialog("Girl: you will regret it .."), nl,
+            add_respect(-5)
+        )
+    ).
+
+% left corridor
 floor(left_corridor, first_floor).
 
 describe(left_corridor) :-
-    write("You are near room 102."),nl,
-    write("There are many students here"),nl,
-    write("You can go back to corridor near lecture 161"),nl.
+    write("You are near room 102."), nl,
+    write("There are many students here but"), nl,
+    write("Telekomuna group is looking at you"), nl,
+    write("You can go back to corridor_D"), nl.
 
+% right corridor
 describe(right_corridor) :-
-    write("xd"),nl.
+    write("You are smelling something extraordinary"), nl,
+    write("*wow there is a mouse in the bin*"), nl,
+    write("......what are you looking at"), nl.
+
+talk(mouse) :-
+    talked_to(mouse),
+    print_dialog("Mouse: I am the Guardian of this faculty"), nl, !.
+
+talk(mouse) :-
+    i_am_at(right_corridor),
+    print_dialog("Mouse: welcome dear student i am mouse ratatouille"), nl,
+    print_dialog("Mouse: I see you are in need of some help"), nl,
+    print_dialog("You: yes, i need to talk to the dean"), nl,
+    print_dialog("Mouse: interesting I will sell you something that is extraordinary"), nl,
+    print_dialog("Mouse: Only for 10zl, DEAL??"), nl,
+    deal_options, nl,
+    write("type: "),
+    read(X), nl,
+    ( X = 1 ->
+        (
+            money(M),
+            ( M >= 10 ->
+                (
+                    print_dialog("Mouse: here you go"), nl,
+                    print_dialog("You received a bottle of water"), nl,
+                    assert(holding(magic_amulet)), nl,
+                    spend_money(10),
+                    assert(talked_to(mouse))
+                )
+            ;
+                print_dialog("Mouse: you dont have enough money poor creature"), nl
+            )
+        )
+    ; X = 2 ->
+        (
+            print_dialog("Mouse: You lost a great deal, Fuck you human"), nl
+        )
+    ;
+        print_dialog("Mouse: I don't understand"), nl
+    ).
+
+deal_options :-
+    write("1. Buy it"), nl,
+    write("2. no wayy its a scam "), nl.
