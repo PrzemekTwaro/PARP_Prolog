@@ -20,3 +20,13 @@ spend_money(R) :-
         write(" zl"),
         nl
     ).
+
+add_money(R) :-
+    money(X),
+    B is X + R,
+    retract(money(X)),
+    assert(money(B)),
+    write("You have gained "),
+    write(R),
+    write(" zl"),
+    nl.
