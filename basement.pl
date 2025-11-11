@@ -65,14 +65,14 @@ describe(left_elevator) :-
 
 describe(left_wing) :-
     write("You are in left wing of the basement"),nl,
-    write("The stufy air everywhere."),nl,
+    write("The stufy air everywhere..."),nl,
     write("Thought of resignment coumes throught your mind. Is it really worth it?"),nl,
-    write("Maybe somewhere else exists better place for me."),nl,
-    write("You can go to the elevator if you want to change floor."),nl.
+    write("Maybe somewhere else exists a better place for me."),nl,
+    write("You can go to the left_elevator if you want to change floor."),nl.
 
 describe(corridor_A):-
-    write("oh that smell is killing you."),nl,
-    write("You are next to the group of programists."),nl,
+    write("Oh, that smell is killing you."),nl,
+    write("You are next to a group of programers."),nl,
     write("I guess you can try talking to them, maybe they know something.").
 
 
@@ -109,18 +109,18 @@ describe(lab_09) :-
     write("You enter lab_09"),nl.
 
 
-talk(programists):-
+talk(programers):-
     i_am_at(corridor_A),
     waffle_task,
     !,
     print_dialog("You: gofry..."),nl.
 
-talk(programists):-
+talk(programers):-
     i_am_at(corridor_A),
-    print_dialog("You: Hey, i was wondering what you are you working on, can you tell me something?"),nl,
-    print_dialog("Programists: ..."),nl,
+    print_dialog("You: Hey, I was wondering, what you are you working on, can you tell me something?"),nl,
+    print_dialog("Programers: ..."),nl,
     print_dialog("You: i see you are not really talkative."),nl,
-    print_dialog("Programists: ..."),nl,
+    print_dialog("Programers: ..."),nl,
     print_dialog("You: well...").
 
 
@@ -128,7 +128,7 @@ talk(programists):-
 
 describe(chill_zone):-
     write("You are entering room with plenty of people."),nl,
-    write("You recognize Zed"),nl.
+    write("You recognize Zed."),nl.
 
 talk(zed):-
     i_am_at(chill_zone),

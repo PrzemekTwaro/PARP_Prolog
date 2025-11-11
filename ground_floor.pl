@@ -36,7 +36,7 @@ describe(ugly_corridor) :-
     write("It shows it's on the 28th floor... *Hmmm... weird...*"), nl,
     write("*Damn. Being here makes me depressed...*"), nl,
     write("You see a group of first year students sweating about ARKO x86 kolos."), nl,
-    write("There is amplitron_club and a caffe down the hall."), nl,
+    write("There is the amplitron_club and the new caffe down the hall."), nl,
     write("*Should I get some food?*"), nl.
 
 /* Caffe */
@@ -88,8 +88,8 @@ talk(mark) :-
 floor(amplitron_club, ground_floor).
 
 describe(amplitron_club) :-
-    write("You're in amplitron_club."), nl,
-    write("There is a door to ugly_corridor."), nl,
+    write("You're in the amplitron_club."), nl,
+    write("There is a door to the ugly_corridor."), nl,
     write("People are chilling, listening to music."), nl.
 
 
@@ -110,9 +110,9 @@ floor(library, ground_floor).
 
 describe(library) :-
     write("You're in the library."), nl,
-    write("There is a door to ugly_corridor."), nl,
+    write("There is a door to the ugly_corridor."), nl,
     write("The librarian looks at you as if something is really off..."), nl,
-    write("*Is it because of those 10 books I never returned from last year?*"), nl,
+    write("*Is it because of those 10 books from last year, which I have never returned?*"), nl,
     write("*I'm pretty sure I lost them all. I should probably pay the fee...*"), nl.
 
 library_price(200).

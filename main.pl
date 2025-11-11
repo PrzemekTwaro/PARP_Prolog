@@ -22,13 +22,13 @@ welcome :-
 instructions :-
     nl,
     write("Instructions:"),nl,
-    write("go(place) -> go to place"), nl,
-    write("take(object) -> to take an object to your inventory"),nl,
-    write("look -> to look around you "),nl,
-    write("talk(person) -> to talk to a person"),nl,
-    write("show_respect -> to see how many respect points do you have"),nl,
-    write("show_money -> to see how much money do you have"),nl,
-    write("show_map -> to see the map of the current floor"),nl.
+    write("go(place). -> go to place"), nl,
+    write("take(object). -> to take an object to your inventory"),nl,
+    write("look. -> to look around you "),nl,
+    write("talk(person). -> to talk to a person"),nl,
+    write("show_respect. -> to see how many respect points do you have"),nl,
+    write("show_money. -> to see how much money do you have"),nl,
+    write("show_map. -> to see the map of the current floor"),nl.
 
 intro.
 
@@ -36,14 +36,15 @@ entry:-
     nl,
     write("-------------------- Welcome to PARP Adventure Game -------------------"),nl,
     write("-----------------------------------------------------------------------"),nl,
-    write("At the end of the lecture you wake up in the lecture hall 133 on EiTI."),nl,
-    write("Phone beep...beep."),nl,
-    write("Friend: Hey dude check your phone."),nl,
-    write("On outlook you see an email from dean that says:"),nl,
-    write("\"Dear Student, due to recent activities at the university, we are forced to"),nl,
-    write("EXPEL YOU from the university."),nl,
-    write("*What the hell?*--> you think to yourself"),nl,
-    write("YOU NEED TO FIND DEAN!!"),nl,
+    write("At the end of the lecture you wake up in the lecture hall 133 on EiTI campus."),nl,
+    write("Phone: beep...beep."),nl,
+    write("You look at your phone."),nl,
+    write("It's an email from the dean himself saying:"),nl,nl,
+    write("\"Dear Student,\ndue to your recent misconduct and lack of academic effort,"),nl,
+    write("we are forced to EXPEL YOU from the university..."),nl,nl,
+    write("*What the hell? I may have blown up the toilet with a firecracker one time..."),nl,
+    write(" but is it that much of a deal?* --> you think to yourself."),nl,nl,
+    write("YOU NEED TO TALK TO THE DEAN!!!"),nl,
     get_single_char(_).
 start :-
     welcome,

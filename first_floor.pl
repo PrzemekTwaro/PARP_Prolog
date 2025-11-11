@@ -9,16 +9,16 @@ path(corridor_F, lecture_133).
 path(left_corridor, corridor_D).
 path(corridor_D, left_corridor).
 path(left_corridor,left_elevator).
-path(left_corridor, woman_toilet).
-path(woman_toilet, left_corridor).
+path(left_corridor, womens_toilet).
+path(womens_toilet, left_corridor).
 path(corridor_D, lecture_161).
 path(lecture_161, corridor_D).
 path(corridor_D, corridor_E).
 path(corridor_E, corridor_D).
-path(corridor_E, dean_office).
-path(dean_office, corridor_E).
-path(corridor_E, man_toilet).
-path(man_toilet, corridor_E).
+path(corridor_E, deans_office).
+path(deans_office, corridor_E).
+path(corridor_E, mens_toilet).
+path(mens_toilet, corridor_E).
 path(corridor_E, corridor_F).
 path(corridor_F, corridor_E).
 
@@ -29,9 +29,9 @@ path(right_elevator, right_corridor).
 
 
 draw_map(first_floor) :-
-        write("                [left_elevator]     [lecture_161]    [man_toilet]    [lecture_133]    [right_elevator]"),nl,nl,
-        write("[woman_toilet]--[left_corridor]-----[corridor_D]-----[corridor_E]----[corridor_F]-----[right_corridor]"),nl,nl,
-        write("                                                     [dean_office]").
+        write("                [left_elevator]     [lecture_161]    [mens_toilet]    [lecture_133]    [right_elevator]"),nl,nl,
+        write("[womens_toilet]--[left_corridor]-----[corridor_D]-----[corridor_E]----[corridor_F]-----[right_corridor]"),nl,nl,
+        write("                                                     [deans_office]").
 
 
 floor(lecture_161, first_floor).
@@ -88,8 +88,8 @@ describe(corridor_F) :-
     write("Also you see two groups which are boys and girls"),nl,
     write("*I can talk to them, they seem friendly*"),nl,
     write("You are near the big head monument."),nl,
-    write("It's huge and scary but there is someone else"),nl,
-    write("Guy with a hat is looking at you"),nl.
+    write("It's huge and scary. There is someone standing"),nl,
+    write("and looking at you, a guy_with_a_hat "),nl.
 
 talk(boys_group):-
     talked_to(boys_group),
@@ -98,7 +98,7 @@ talk(boys_group):-
 talk(boys_group):-
     i_am_at(corridor_F),
     print_dialog("You: Hey guys, what are you doing here?"),nl,
-    print_dialog("Boys: We are watching video of a dog playing piano"),nl,
+    print_dialog("Boys: We are watching video of a dog playing a piano"),nl,
     print_dialog("You: Cool, can i join you?"),nl,
     print_dialog("Boys: Sure, come on in!"),nl,
     assert(talked_to(boys_group)),
@@ -113,7 +113,7 @@ talk(girls_group):-
     read(_Year),nl,
     print_dialog("Girls: pfff get out of here"),nl.
 
-talk(big_head_monument):-
+talk(guy_with_a_hat):-
     i_am_at(corridor_F),
     write("Student with a hat approaches you"),nl,
     print_dialog("Hat_guy:You know that if you kiss the monument in the forehead.."), nl,
@@ -123,13 +123,13 @@ talk(big_head_monument):-
     print_dialog("Hat_guy: hehe (started vanishing) "), nl.
 
 
-/* woman toilet left */
+/* womens toilet left */
 
-floor(woman_toilet, first_floor).
-object_at(toilet_paper, woman_toilet).
+floor(womens_toilet, first_floor).
+object_at(toilet_paper, womens_toilet).
 
-describe(woman_toilet) :-
-    write("You are in the woman toilet."),nl,
+describe(womens_toilet) :-
+    write("You are in the women's toilet."),nl,
     write("Someone is in the cabin, you can say something"),nl,
     write("but do it in a girl's voice."),nl,
     write("You can leave the toilet"),nl.
@@ -138,10 +138,10 @@ talk(cabin_occupant):-
     talked_to(cabin_occupant),
     !,
     write("Some girl entred the toilet and started screaming at you"),nl,
-    write("You must quickly left the toilet"),nl.
+    write("You must quickly leave the toilet"),nl.
 
 talk(cabin_occupant):-
-    i_am_at(woman_toilet),
+    i_am_at(womens_toilet),
     print_dialog("You: hii, how long"),nl,
     print_dialog("Cabin occupant: Ughh, forever..."),nl,
     print_dialog("Cabin occupant: take it and get out of here!"),nl,
@@ -155,9 +155,9 @@ talk(cabin_occupant):-
 floor(corridor_E, first_floor).
 
 describe(corridor_E) :-
-    write("You are standing near the dean office"),nl,
-    write("You can go to the man toilet"),nl,
-    write("You can go back to corridor_F"),nl,
+    write("You are standing near the deans_office"),nl,
+    write("You can go to the mens_toilet"),nl,
+    write("You can go to the corridor_F"),nl,
     write("You can go to the corridor_E"),nl,
     write("You see student with glasses nearby"),nl.
 
@@ -175,12 +175,12 @@ talk(student):-
 
 /* Man toilet */
 
-floor(man_toilet, first_floor).
+floor(mens_toilet, first_floor).
 
-describe(man_toilet) :-
+describe(mens_toilet) :-
     write("You see group of guys minding their business, interact with them"),nl,
     write("You see freshman is standing in the queue to cabin"),nl,
-    write("You can go back to corridor_E"),nl.
+    write("You can go to the corridor_E"),nl.
 
 talk(guys_group):-
     talked_to(guys_group),
@@ -192,7 +192,7 @@ talk(freshman):-
     !.
 
 talk(freshman):-
-    i_am_at(man_toilet),
+    i_am_at(mens_toilet),
     print_dialog("Frehman: Do you have paper?"),nl,
     print_dialog("Freshman: I NEED IT please help me"),nl,
     ( holding(toilet_paper) ->
@@ -212,7 +212,7 @@ talk(freshman):-
 
 
 talk(guys_group):-
-    i_am_at(man_toilet),
+    i_am_at(mens_toilet),
     print_dialog("Guys: What is the best toilet in EiTI"),nl,
     print_dialog("You: best toilet??"),nl,
     print_dialog("Guys: yep choose quicly"),nl,
@@ -249,9 +249,9 @@ toilet_options :-
 
 /* dean office */
 
-floor(dean_office, first_floor).
+floor(deans_office, first_floor).
 
-describe(dean_office) :-
+describe(deans_office) :-
     write("You are in the dean office."),nl,
     write("The dean is sitting at his desk, looking at you"),nl,
     write("You can try talk to him"),nl.
@@ -261,7 +261,7 @@ talk(dean):-
     print_dialog("Dean: I have nothing more to say to you."),nl, !.
 
 talk(dean):-
-    i_am_at(dean_office),
+    i_am_at(deans_office),
     print_dialog("Dean: Well, well , well who we have here"),nl,
     print_dialog("You: Hello sir, I would like to discuss email on outlook"),nl,
     print_dialog("Dean: oh shit, fucking outlook I HATE IT"),nl,
@@ -314,7 +314,7 @@ floor(lecture_161, first_floor).
 describe(lecture_161) :-
     write("You are in lecture 161."), nl,
     write("There is a girl near the door"), nl,
-    write("You can go back to corridor_F"), nl.
+    write("You can go to the corridor_F"), nl.
 
 talk(girl_161) :-
     talked_to(girl_161),
@@ -349,13 +349,14 @@ describe(left_corridor) :-
     write("You are near left_elevator"), nl,
     write("There are many students here but"), nl,
     write("Telekomuna group is looking at you"), nl,
-    write("You can go back to corridor_D"), nl.
+    write("You can go to the corridor_D"), nl.
 
 % right corridor
 describe(right_corridor) :-
+    write("You are in the right_corridor.")
     write("You are smelling something extraordinary"), nl,
     write("*wow there is a mouse in the bin*"), nl,
-    write("......what are you looking at"), nl.
+    write("*...what are you looking at*"), nl.
 
 talk(mouse) :-
     talked_to(mouse),
