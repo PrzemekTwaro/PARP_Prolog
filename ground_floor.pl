@@ -2,6 +2,7 @@
 :- dynamic library_price/1.
 /* talked_to is used to mark thet there is no further dialog available for the given person*/
 :- dynamic talked_to/1.
+:- dynamic money_taken/0.
 
 
 draw_map(ground_floor) :-
@@ -87,10 +88,21 @@ talk(mark) :-
 
 floor(amplitron_club, ground_floor).
 
+pick_up_money :-
+    money_taken,
+    true.
+
+pick_up_money :-
+    write("You see a 20 zl bill on the floor and pick it up."), nl,
+    add_money(20),
+    assert(money_taken).
+
+
 describe(amplitron_club) :-
     write("You're in the amplitron_club."), nl,
     write("There is a door to the ugly_corridor."), nl,
-    write("People are chilling, listening to music."), nl.
+    write("People are chilling, listening to music."), nl,
+    pick_up_money, !.
 
 
 /* CISCO Academy */
