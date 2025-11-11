@@ -79,7 +79,7 @@ talk(mark) :-
         spend_money(S),
         print_dialog("You: here you go. Here is your sandwitch."), nl,
         print_dialog("Mark: Dude, you're awsome. Thanks bro!"), nl,
-        add_respect(5),
+        add_respect(12),
         assert(talked_to(mark))
     ;
         print_dialog("You: Sorry, I can't afford it..."), nl,
