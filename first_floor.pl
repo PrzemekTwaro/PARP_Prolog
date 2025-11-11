@@ -81,12 +81,12 @@ talk(student_133):-
 floor(corridor_F, first_floor).
 
 describe(corridor_F) :-
-    write("You are at corridor."),nl,
-    write("*Damnn i love the smell of EiTI"),nl,
+    write("📍You are at corridor_F."),nl,
+    write("*Damnn i love the smell of EiTI*"),nl,
     write("You can not go down the stairs from here."),nl,
     write("Three big guys are blocking the way."),nl,
     write("Also you see two groups which are boys and girls"),nl,
-    write("* I can talk to them, they seem friendly"),nl,
+    write("*I can talk to them, they seem friendly*"),nl,
     write("You are near the big head monument."),nl,
     write("It's huge and scary but there is someone else"),nl,
     write("Guy with a hat is looking at you"),nl.
@@ -179,8 +179,8 @@ floor(man_toilet, first_floor).
 
 describe(man_toilet) :-
     write("You see group of guys minding their business, interact with them"),nl,
-    write("You see freshman is standing in the queue to cabin"),nl.
-
+    write("You see freshman is standing in the queue to cabin"),nl,
+    write("You can go back to corridor_E"),nl.
 
 talk(guys_group):-
     talked_to(guys_group),
@@ -221,7 +221,7 @@ talk(guys_group):-
     read(X),nl,
     ( X = 1 ->
         (
-            print_dialog("Guys: look araund man wtf!"),
+            print_dialog("Guys: look around man wtf!"),
             add_respect(-5)
         )
     ; X = 2 ->
@@ -235,8 +235,8 @@ talk(guys_group):-
         (
             print_dialog("Guys: basement toilet is small and cozy but it is incorrect"),nl,
             print_dialog("Someone: but the lock is broken there..."),nl,
-            print_dialog("You: oh damn i didnt know that"),nl,
-            add_respect(5)
+            print_dialog("You: oh damn i didnt know that"),nl
+
         )
     ;
         print_dialog("Guys: what??"),nl
@@ -256,9 +256,18 @@ describe(dean_office) :-
     write("The dean is sitting at his desk, looking at you"),nl,
     write("You can try talk to him"),nl.
 
-/* corridor D*/
+talk(dean):-
+    talked_to(dean),
+    print_dialog("Dean: I have nothing more to say to you."),nl, !.
 
-floor(corridor_D, first_floor).
+talk(dean):-
+    i_am_at(dean_office),
+    print_dialog("Dean: Well, well , well who we have here"),nl,
+    print_dialog("You: Hello sir, I would like to discuss email on outlook"),nl,
+    print_dialog("Dean: oh shit, fucking outlook I HATE IT"),nl,
+    write("HERE WE GO AGAIN"),nl.
+
+/* corridor D*/
 
 floor(corridor_D, first_floor).
 
@@ -269,7 +278,9 @@ describe(corridor_D) :-
 
 talk(bench_student) :-
     talked_to(bench_student),
-    print_dialog("Student: give me some peace bro"), nl, !.
+    print_dialog("Student: give me some peace bro"), nl,
+    print_dialog("Student: I am dreaming about STUDIA 4 site"), nl,
+    print_dialog("You: It would be a gamechanger for modern technology."),nl,!.
 
 talk(bench_student) :-
     i_am_at(corridor_D),
@@ -296,7 +307,8 @@ talk(bench_student) :-
         )
     ).
 
-% lecture 161
+
+/*lecture 161*/
 floor(lecture_161, first_floor).
 
 describe(lecture_161) :-
@@ -334,7 +346,7 @@ talk(girl_161) :-
 floor(left_corridor, first_floor).
 
 describe(left_corridor) :-
-    write("You are near room 102."), nl,
+    write("You are near left_elevator"), nl,
     write("There are many students here but"), nl,
     write("Telekomuna group is looking at you"), nl,
     write("You can go back to corridor_D"), nl.
@@ -351,7 +363,7 @@ talk(mouse) :-
 
 talk(mouse) :-
     i_am_at(right_corridor),
-    print_dialog("Mouse: welcome dear student i am mouse ratatouille"), nl,
+    print_dialog("Mouse: welcome dear student i am mouse Ratatouille"), nl,
     print_dialog("Mouse: I see you are in need of some help"), nl,
     print_dialog("You: yes, i need to talk to the dean"), nl,
     print_dialog("Mouse: interesting I will sell you something that is extraordinary"), nl,
@@ -366,7 +378,7 @@ talk(mouse) :-
                 (
                     print_dialog("Mouse: here you go"), nl,
                     print_dialog("You received a bottle of water"), nl,
-                    assert(holding(magic_amulet)), nl,
+                    assert(holding(water_bottle)), nl,
                     spend_money(10),
                     assert(talked_to(mouse))
                 )
