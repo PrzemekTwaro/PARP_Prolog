@@ -353,7 +353,7 @@ describe(left_corridor) :-
 
 % right corridor
 describe(right_corridor) :-
-    write("You are in the right_corridor.")
+    write("You are in the right_corridor."), nl,
     write("You are smelling something extraordinary"), nl,
     write("*wow there is a mouse in the bin*"), nl,
     write("*...what are you looking at*"), nl.
