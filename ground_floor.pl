@@ -3,12 +3,13 @@
 /* talked_to is used to mark thet there is no further dialog available for the given person*/
 :- dynamic talked_to/1.
 :- dynamic money_taken/0.
+:- dynamic cleaning_lady_helped/0.
 
 
 draw_map(ground_floor) :-
         write("[left_elevator]                                                               [right_elevator]"),nl,nl,
         write("[coatroom]-----------------------------[ugly_corridor]-------------------------[cisco_academy]"),nl,nl,
-        write("                                   [library]           [amplitron_club] [caffe]").
+        write("                 [library] [nice_mens_toilet]          [amplitron_club] [caffe]").
 
 
 /* Coatroom */
@@ -27,6 +28,7 @@ talk(jack) :-
     print_dialog("You: Hi, how you doin?"), nl,
     print_dialog("Jack: I need coffe..."), nl.
 
+
 /* Ugly corridor */
 
 floor(ugly_corridor, ground_floor).
@@ -35,10 +37,12 @@ describe(ugly_corridor) :-
     write("You're in the ugly_corridor."), nl,
     write("It ends with a coatroom on one side, and with a cisco_academy on the other side."), nl,
     write("You can go to the library from here."), nl,
-    write("*Damn. Being here makes me depressed...*"), nl,
+    write("There is a nice_mens_toilet next to the library."), nl,
     write("You see a group of first year students sweating about ARKO x86 kolos."), nl,
+    write("*Damn. Being here makes me depressed...*"), nl,
     write("There is the amplitron_club and the new caffe down the hall."), nl,
     write("*Should I get some food?*"), nl.
+
 
 /* Caffe */
 
@@ -159,6 +163,47 @@ talk(librarian) :-
         print_dialog(Final_2), nl
     ).
 
+
+/* Nice mens toilet */
+
+floor(nice_mens_toilet, ground_floor).
+
+describe(nice_mens_toilet) :-
+    cleaning_lady_helped,
+    write("You're in the nice looking men's toilet."), nl,
+    write("You can go back to the ugly corridor from here."), nl,
+    write("Nothing interseting here."), nl, !.
+
+describe(nice_mens_toilet) :-
+    write("You're in the nice looking men's toilet."), nl,
+    write("You can go back to the ugly_corridor from here."), nl,
+    write("You can hear the cleaning_lady screaming in a cabin."), nl,
+    write("Not the one you've destroyed before though."), nl,
+    write("cleaning_lady: Oh my God, It won't flush... it won't go down1"), nl,
+    write("               what should I do now. I need somebody strong"), nl,
+    write("               who could unclog this toilet!"), nl, !.
+
+talk(cleaning_lady) :-
+    cleaning_lady_helped,
+    print_dialog("cleaning_lady: Thank you very much good man!"), nl, !.
+
+talk(cleaning_lady) :-
+    print_dialog("You: I'm something of a strong boy myself, you know."), nl,
+    print_dialog("cleaning_lady: Oh, please help me to unclog the toilet!"), nl,
+    print_dialog("You: Will do, ma'am. Don't you worry."), nl,
+    print_dialog("You got down to it like a superhero."), nl,
+    print_dialog("Unfortunatelly, a group of your friends saw you getting hit by a splashing toilet water."), nl,
+    add_respect(-20),
+    print_dialog("Unwavered with this occurance you continue your mission."), nl,
+    print_dialog("toilet: splash"), nl,
+    print_dialog("toilet: splash"), nl,
+    print_dialog("toilet: splash"), nl,
+    print_dialog("toilet: whooooooosh *SUCCESS*"), nl,
+    print_dialog("cleaning_lady: Thank you very much good man!"), nl,
+    add_respect(50), nl,
+    assert(cleaning_lady_helped), !.
+
+
 /* Paths */
 
 path(coatroom, ugly_corridor).
@@ -175,3 +220,6 @@ path(cisco_academy, ugly_corridor).
 
 path(ugly_corridor, library).
 path(library, ugly_corridor).
+
+path(ugly_corridor, nice_mens_toilet).
+path(nice_mens_toilet, ugly_corridor).
