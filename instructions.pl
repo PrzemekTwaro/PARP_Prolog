@@ -46,6 +46,20 @@ show_map() :-
         write("No map available for this floor!"),
         !.
 
+inventory() :-
+    findall(Item, holding(Item), Items),
+    (   Items = [] ->
+        write("You are not carrying anything."), nl
+    ;   write("You are carrying:"), nl,
+        print_inventory(Items)
+    ).
+
+print_inventory([]).
+
+print_inventory([H|T]) :-
+    write("- "), write(H), nl,
+    print_inventory(T).
+
 take(X) :-
         holding(X),
         write("You're already holding it!"),
