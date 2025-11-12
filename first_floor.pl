@@ -51,10 +51,9 @@ describe(lecture_133) :-
     write("I need to find dean's office"),nl,
     write("There are only few students in the room,"),nl,
     write("there is a student right in front of you."),nl,
-    write("Type talk(student1) to make a conversation"),nl,
+    write("Type talk(student_133) to make a conversation"),nl,
     write("I can leave  or stay here and die from boredom"),nl,
-    write("...or you can check rows in the room"),nl,
-    write("to do that type go(row_number)"),nl.
+    write("...is there nothing that catches your attention??"),nl.
 
 
 describe(lecture_133):-
@@ -62,8 +61,9 @@ describe(lecture_133):-
     write("You are in lecture 133."),nl,
     write("There are still some students in the room."),nl,
     write("there is a student right in front of you."),nl,
-    write("You can leave  or stay here and die from boredom"),nl,
-    write("...or you can check rows in the room"),nl.
+    write("Type talk(student_133) to make a conversation"),nl,
+    write("You can leave or stay here and die from boredom"),nl,
+    write("...is there nothing that catches your attention??"),nl.
 
 
 
@@ -81,7 +81,7 @@ talk(student_133):-
 floor(corridor_F, first_floor).
 
 describe(corridor_F) :-
-    write("📍You are at corridor_F."),nl,
+    write("You are at corridor_F."),nl,
     write("*Damnn i love the smell of EiTI*"),nl,
     write("You can not go down the stairs from here."),nl,
     write("Three big guys are blocking the way."),nl,
@@ -89,7 +89,11 @@ describe(corridor_F) :-
     write("*I can talk to them, they seem friendly*"),nl,
     write("You are near the big head monument."),nl,
     write("It's huge and scary. There is someone standing"),nl,
-    write("and looking at you, a guy_with_a_hat "),nl.
+    write("and looking at you, a guy with a hat "),nl,
+    write("Hints: "),nl,
+    write("type: talk(boys_group)."),nl,
+    write("type: talk(girls_group)."),nl,
+    write("type: talk(guy_with_a_hat)."),nl.
 
 talk(boys_group):-
     talked_to(boys_group),
@@ -126,18 +130,21 @@ talk(guy_with_a_hat):-
 /* womens toilet left */
 
 floor(womens_toilet, first_floor).
-object_at(toilet_paper, womens_toilet).
+
 
 describe(womens_toilet) :-
     write("You are in the women's toilet."),nl,
     write("Someone is in the cabin, you can say something"),nl,
     write("but do it in a girl's voice."),nl,
-    write("You can leave the toilet"),nl.
+    write("You can leave the toilet"),nl,
+    write("Hint: "),nl,
+    write("type: talk(cabin_occupant)."),nl.
+
 
 talk(cabin_occupant):-
     talked_to(cabin_occupant),
     !,
-    write("Some girl entred the toilet and started screaming at you"),nl,
+    write("Some girl entered the toilet and started screaming at you"),nl,
     write("You must quickly leave the toilet"),nl.
 
 talk(cabin_occupant):-
@@ -145,6 +152,7 @@ talk(cabin_occupant):-
     print_dialog("You: hii, how long"),nl,
     print_dialog("Cabin occupant: Ughh, forever..."),nl,
     print_dialog("Cabin occupant: take it and get out of here!"),nl,
+    print_dialog("..something just hit your leg"),nl,
     write("You received a toilet paper"),nl,
     assert(holding(toilet_paper)),nl,
     assert(talked_to(cabin_occupant)),
@@ -155,11 +163,14 @@ talk(cabin_occupant):-
 floor(corridor_E, first_floor).
 
 describe(corridor_E) :-
-    write("You are standing near the deans_office"),nl,
+    write("You are standing near the dean's office"),nl,
     write("You can go to the mens_toilet"),nl,
     write("You can go to the corridor_F"),nl,
     write("You can go to the corridor_E"),nl,
-    write("You see student with glasses nearby"),nl.
+    write("You see student with cool glasses nearby"),nl,
+    write("Hint: "),nl,
+    write("type: talk(student)."),nl.
+
 
 talk(student):-
     talked_to(student),
@@ -180,10 +191,13 @@ floor(mens_toilet, first_floor).
 describe(mens_toilet) :-
     write("You see group of guys minding their business, interact with them"),nl,
     write("You see freshman is standing in the queue to cabin"),nl,
-    write("You can go to the corridor_E"),nl.
+    write("You can go to the corridor_E"),nl,
+    write("Hint: "),nl,
+    write("type: talk(toilet_guys)."),nl,
+    write("type: talk(freshman)."),nl.
 
-talk(guys_group):-
-    talked_to(guys_group),
+talk(toilet_guys):-
+    talked_to(toilet_guys),
     print_dialog("Guys: bro dont block others, we have the urge"),!.
 
 talk(freshman):-
@@ -211,11 +225,11 @@ talk(freshman):-
     ).
 
 
-talk(guys_group):-
+talk(toilet_guys):-
     i_am_at(mens_toilet),
     print_dialog("Guys: What is the best toilet in EiTI"),nl,
     print_dialog("You: best toilet??"),nl,
-    print_dialog("Guys: yep choose quicly"),nl,
+    print_dialog("Guys: yep choose quickly"),nl,
     toilet_options,nl,
     write("type: "),
     read(X),nl,
@@ -274,7 +288,9 @@ floor(corridor_D, first_floor).
 describe(corridor_D) :-
     write("You are at corridor_D."), nl,
     write("You can go to lecture 161"), nl,
-    write("There is a student sitting on the bench"), nl.
+    write("There is a student sitting on the bench"), nl,
+    write("Hint: "),nl,
+    write("type: talk(bench_student)."),nl.
 
 talk(bench_student) :-
     talked_to(bench_student),
@@ -314,7 +330,9 @@ floor(lecture_161, first_floor).
 describe(lecture_161) :-
     write("You are in lecture 161."), nl,
     write("There is a girl near the door"), nl,
-    write("You can go to the corridor_F"), nl.
+    write("You can go to the corridor_F"), nl,
+    write("Hint: "),nl,
+    write("type: talk(girl_161)."),nl.
 
 talk(girl_161) :-
     talked_to(girl_161),
@@ -332,6 +350,7 @@ talk(girl_161) :-
         (
             print_dialog("You: here you go"), nl,
             print_dialog("Girl: nice lets make some money"), nl,
+            assert(talked_to(girl_161)),nl,
             add_respect(10)
         )
     ;
@@ -342,21 +361,24 @@ talk(girl_161) :-
         )
     ).
 
-% left corridor
+/* left corridor */
 floor(left_corridor, first_floor).
 
 describe(left_corridor) :-
     write("You are near left_elevator"), nl,
     write("There are many students here but"), nl,
-    write("Telekomuna group is looking at you"), nl,
+    write("Telekomuna group just teleported here"), nl,
+    write("*oh man I need to be sneaky beaky or I will never get through them*"), nl,
     write("You can go to the corridor_D"), nl.
 
-% right corridor
+/* right corridor */
 describe(right_corridor) :-
     write("You are in the right_corridor."), nl,
     write("You are smelling something extraordinary"), nl,
     write("*wow there is a mouse in the bin*"), nl,
-    write("*...what are you looking at*"), nl.
+    write("*...what are you looking at*"), nl,
+    write("Hint: "),nl,
+    write("type: talk(mouse)."),nl.
 
 talk(mouse) :-
     talked_to(mouse),
@@ -366,7 +388,7 @@ talk(mouse) :-
     i_am_at(right_corridor),
     print_dialog("Mouse: welcome dear student i am mouse Ratatouille"), nl,
     print_dialog("Mouse: I see you are in need of some help"), nl,
-    print_dialog("You: yes, i need to talk to the dean"), nl,
+    print_dialog("You: yes, I need to talk to the dean"), nl,
     print_dialog("Mouse: interesting I will sell you something that is extraordinary"), nl,
     print_dialog("Mouse: Only for 10zl, DEAL??"), nl,
     deal_options, nl,

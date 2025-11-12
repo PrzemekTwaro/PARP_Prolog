@@ -10,11 +10,11 @@ look :-
         notice_objects_at(Place),
         nl.
 
-can_enter(dean_office) :-
+can_enter(deans_office) :-
     respect(X),
     X >= 100,
     !.
-can_enter(dean_office) :-
+can_enter(deans_office) :-
     write("The secretary stops you."), nl,
     write("You need at least 100 respect points to enter the dean's office."), nl,!,
     fail.
