@@ -6,8 +6,10 @@
 :- dynamic waffle_task_done/0.
 :- dynamic object_at/2.
 :- multifile object_at/2.
+:- dynamic talked_to/1.
+:- dynamic rat_in_the_restroom/0.
 
-:- retractall(ted_knows_passowrd), retractall(waffle_task).
+:- retractall(ted_knows_passowrd), retractall(waffle_task), retractall(talked_to(_)).
 floor(left_wing,basement).
 floor(corridor_A,basement).
 floor(corridor_B,basement).
@@ -30,6 +32,7 @@ draw_map(basement) :-
 first_wrs_interaction.
 ted_doesnt_know_password.
 first_ted_interaction.
+rat_in_the_restroom.
 
 
 path(wrs,corridor_B).
@@ -77,10 +80,43 @@ describe(corridor_A):-
 
 
 describe(corridor_B) :-
-    write("You are in the corridor_B").
+    write("You are in the corridor_B"),nl.
+
 
 describe(corridor_C) :-
-    write("You are in the corridor C").
+    write("You are in the corridor C"),nl,
+    write("There is a bald_guy standing if front of restroom").
+
+
+talk(bald_guy) :-
+    i_am_at(corridor_C),
+    \+ talked_to(bald_guy),       
+    print_dialog("You: Is there a queue to the toilet?"), nl,
+    print_dialog("bald_guy: Yeah I want to use it but there is a rat."), nl,
+    assert(talked_to(bald_guy)).  
+
+talk(bald_guy) :-
+    i_am_at(corridor_C),
+    talked_to(bald_guy),          
+    !,                             
+    (   \+ rat_in_the_restroom      
+    ->  ( talked_to(rat)
+        ->  print_dialog("bald_guy: I heard that you spoke to that rat. You sick weirdo."), nl,
+            add_respect(2)
+        ;   print_dialog("bald_guy: Thank you. I was always scared of rats."), nl,
+            add_respect(5)
+        )
+    ;   print_dialog("bald_guy: The rat is still in the restroom!"), nl
+    ),
+    assert(talked_to(bald_guy_twice)).
+
+talk(bald_guy) :-
+    print_dialog("nice").
+
+
+
+
+
 
 describe(wrs) :-
     first_wrs_interaction,
@@ -90,6 +126,7 @@ describe(wrs) :-
     print_dialog("You: ....I am not even a part of it. Who do you think i am?"),nl, %wybory%
     print_dialog("W: Just go already. We need milk, sugar and flour."),nl,
     print_dialog("W: Here! take that money and buy some sugar in the caffe. I dont know where other ingridients are"),nl,
+    print_dialog("*She has to be on some drugs*"),
     assertz(waffle_task),
     retract(first_wrs_interaction).
 
@@ -128,46 +165,51 @@ talk(programers):-
 
 describe(chill_zone):-
     write("You are entering room with plenty of people."),nl,
-    write("You recognize Zed."),nl.
+    write("You recognize cool_guy."),nl.
 
-talk(zed):-
+talk(cool_guy):-
     i_am_at(chill_zone),
     print_dialog("You: Yo, what's up?"),nl,
     respect(X),
-    (X<5 ->
-    print_dialog("Zed: ah you"),nl
+    (X<25 ->
+    print_dialog("cool_guy: What do you want?"),nl
     ;
-    print_dialog("Zed: Yoooo man."),nl),
-    zed_talk_options,nl,
+    print_dialog("cool_guy: Yoooo man. Good."),nl),
+    cool_guy_talk_options,nl,
     write("Pick one: "),nl,
     read(Y),nl,
     (   Y = 1 ->
     (
-        print_dialog("Whats the weather?"), nl,
-        print_dialog(""),
-        print_dialog("its sunny outside.")
+        print_dialog("You: Have you heard what Mariusz Zajac said about probability today???\nIt was so fascinating"), nl,
+        print_dialog("You: I belive that everyone could gain a valueable knowledge from him."),nl,
+        print_dialog("cool_guy: Man, the only thing i know is that probability of you being kicked out of this school are high"),nl,
+        add_respect(-1)
+
     )
     ;   Y = 2 ->
     (
-        print_dialog("Problem?"), nl,
+        print_dialog("When the lecture starts?"), nl,
         print_dialog(""),
-        print_dialog("wanna fight?")
+        print_dialog("I dont know man. Probably tommorow.")
     )
     ;   (
         print_dialog("Do you know where can i find ingredients for waffles?"), nl,
         print_dialog(""),
-        print_dialog("yeah its in room 166"), nl
+        print_dialog("cool_guy: Yeah my friend have some flour."), nl,
+        print_dialog("cool_guy: We were supposed to sniff it yesterday but we didn't so you can take it."),nl,
+        print_dialog("cool_guy: He is on the first floor, corridor_D."),nl,
+        print_dialog("You: thanks."),nl,
+        print_dialog("cool_guy: No problem, also If i were you, i would keep few meters distance from him.")
     )
     ).
 
 
-zed_talk_options :-
-    write("1.Whats the weather?"), nl,
-    write("2.Problem?"), nl,
+cool_guy_talk_options :-
+    write("1. have you heard what Mariusz Zajac said about probability today??? It was so fascinating."), 
+    write("2. When the lecture starts?"), 
     (   waffle_task ->
-        write("3.Do you know where can i find ingredients for waffles?"), nl
-    ;   true
-    ).
+        write("3. Do you know where can i find ingredients for waffles?")
+    ;   true).
 
 
 
@@ -276,16 +318,41 @@ try_log_in_to_ted_computer(_):-
 
 
 describe(restroom) :-
-    write("You had an urge. You enter the toilet."),nl.
+    rat_in_the_restroom,
+    write("You enter the restroom."), nl,
+    write("There is a rat in the corner"), nl,
+    (
+        talked_to(mouse) ->
+            write("Perhaps this is a friend of that mouse from the first floor. Maybe he also have something to sell"), nl,
+            write("type: talk(rat)"), nl
+        ;
+            true
+    ),
+    write("type: kick(rat)."), nl.
+
+describe(restroom) :-
+    write("You enter the restroom").
+
+kick(rat) :-
+    retract(rat_in_the_restroom).
+
+talk(rat) :-
+    i_am_at(restroom),
+    print_dialog("You: Hey i have some money and i was wondering if you..."),nl,
+    print_dialog("squeak!!!!"),nl,
+    print_dialog("Rat runes out of restroom. You hear the scream of the bald_guy."),
+    assert(talked_to(rat)),
+    kick(rat).
 
 describe(right_wing) :-
-    write("You are in right wing"),nl.
+    write("You are in right wing"),nl,
+    write("*ahhh enering this dungeon, i resemble memories from first semester*").
 
 
 check(piece_of_paper) :-
     holding(piece_of_paper),
     !,
-    write("code is 123").
+    write("'code is 123ABC' is written on paper").      %zrobic_tak_aby_sie_przedmiot_pokazywal_po_podniesieniu%
 
 check(_) :-
     write("You don't have that item").
