@@ -1,15 +1,15 @@
 :- dynamic wrs_situation/1.
 :- dynamic waffle_task/0.
 :- dynamic first_wrs_interaction/0.
-:- dynamic ted_doesnt_know_password/0.
-:- dynamic first_ted_interaction/0.
+:- dynamic tobias_doesnt_know_password/0.
+:- dynamic first_tobias_interaction/0.
 :- dynamic waffle_task_done/0.
 :- dynamic object_at/2.
 :- multifile object_at/2.
 :- dynamic talked_to/1.
 :- dynamic rat_in_the_restroom/0.
 :- dynamic rotten_milk_in_chest/0.
-:- retractall(ted_knows_passowrd), retractall(waffle_task), retractall(talked_to(_)).
+:- retractall(tobias_knows_passowrd), retractall(waffle_task), retractall(talked_to(_)).
 floor(left_wing,basement).
 floor(corridor_A,basement).
 floor(corridor_B,basement).
@@ -30,10 +30,13 @@ draw_map(basement) :-
 
 
 first_wrs_interaction.
-ted_doesnt_know_password.
-first_ted_interaction.
+tobias_doesnt_know_password.
+first_tobias_interaction.
 rat_in_the_restroom.
 rotten_milk_in_chest.
+holding(rotten_milk).
+holding(sugar).
+holding(bag_of_flour).
 
 
 path(wrs,corridor_B).
@@ -169,18 +172,18 @@ describe(wrs) :-
 talk(wrs_girl) :-
     i_am_at(wrs),
     holding(bag_of_flour),
-    holdnig(sugar),
-    holding(milk),
+    holding(sugar),
+    holding(rotten_milk),
     print_dialog("wrs_girl: oh you managed to find them all."),nl,
     print_dialog("wrs_girl: now we can make some waffles."),nl,
     write("Hint:"),nl,
-    write("Type: create(waffles)").
+    write("Type: create_waffles").
 
 create_waffles() :-
     i_am_at(wrs),
-    retract(bag_of_flour),
-    retract(sugar),
-    retract(milk),
+    retract(holding(bag_of_flour)),
+    retract(holding(sugar)),
+    retract(holding(rotten_milk)),
     assert(waffle_task_done),
     retract(waffle_task),
     print_dialog("wrs_girl: NICE!!!"),nl,
@@ -191,28 +194,32 @@ create_waffles() :-
 
 
 
-
-
 talk(wrs_girl) :-
     i_am_at(wrs),
+    waffle_task,
     print_dialog("wrs_girl: It look like you didnt find all of ingridients yet."),nl,
     print_dialog("wrs_girl: you are missing: "),nl,
     (\+ holding(bag_of_flour)->
     print_dialog("wrs_girl: flour."),nl;true),
     (\+ holding(sugar)->
     print_dialog("wrs_girl: sugar."),nl;true),
-    (\+ holding(milk)->
+    (\+ holding(rotten_milk)->
     print_dialog("wrs_girl: milk."),nl;true).
 
+talk(wrs_girl) :-
+    i_am_at(wrs),
+    waffle_task_done,
+    print_dialog("wrs_girl: Good job!!!"),nl,
+    print_dialog("wrs_girl: tell everyone about our waffles.").
 
 
 describe(lab_09) :-
-    first_ted_interaction,
+    first_tobias_interaction,
     write("Entering this room you constantly hear the sound of buttons on keybord"),nl,
     write("Everyone is writing code in total focus"),nl,
     write("There is one person who looks diffrent."),nl,
     write("ah... new guy. Poor man, seems that he doesnt know what to do."),nl,
-    write("What was his name...? Ted???"),
+    write("What was his name...? Tobias???"),
     !.
 
 describe(lab_09) :-
@@ -289,41 +296,57 @@ cool_guy_talk_options :-
 
 
 
-talk(ted):-
+talk(tobias):-
     i_am_at(lab_09),
-    ted_doesnt_know_password,
-    first_ted_interaction,
+    tobias_doesnt_know_password,
+    first_tobias_interaction,
     print_dialog("You: Something wrong?"),nl,
-    print_dialog("Ted: yeah i dont remember my password to the lab comp."),nl,
+    print_dialog("tobias: yeah i dont remember my password to the lab comp."),nl,
     print_dialog("You: ahhh thats bad. Dont you have that saved somewhere?"),nl,
-    print_dialog("Ted: i had it written on a small piece of paper but i have lost it."),
-    retract(first_ted_interaction),
+    print_dialog("tobias: i had it written on a small piece of paper but i have lost it."),
+    retract(first_tobias_interaction),
     !.
 
-talk(ted):-
+talk(tobias):-
     i_am_at(lab_09),
-    ted_doesnt_know_password,
-    print_dialog("Ted: Did you find it?"),nl,
-    print_dialog("Ted: Try!"),nl,
+    tobias_doesnt_know_password,
+    print_dialog("tobias: Did you find it?"),nl,
+    print_dialog("tobias: Try!"),nl,
     print_dialog("Type password(without '.' on end): "),
     read_line_to_string(user_input, Password),
-    try_log_in_to_ted_computer(Password),
+    try_log_in_to_tobias_computer(Password),
     !.
 
 
-talk(ted) :-
+talk(tobias) :-
     i_am_at(lab_09),
-    print_dialog("Ted: fffff"), nl,
-    print_dialog("Ted: oh you my friend"), nl,
-    print_dialog("Ted: oh you my friend"), nl,
-    print_dialog("Ted: oh you my friend"), nl,
-    print_dialog("d"), nl,
-    ted_talking_options,
-    read(Choice), nl,
+    print_dialog("tobias: Oh my dear friend."), nl,
+    print_dialog("tobias: How thankfull i am for your support."), nl,
+    print_dialog("tobias: I am here anytime you need me."), nl,
+    print_dialog("tobias: Remember if you need something just say."), nl,
+    print_dialog("tobias: You rescued me."), nl,
+    tobias_talking_options,
+    handle_tobias_response,
+    print_dialog("tobias: I mean i am really glad that i crossed pathes with you."),nl,
+    print_dialog("tobias: Who could know what could happen if i didnt log in."),nl,
+    print_dialog("tobias: i hope i will never have troubles like this."),nl,
+    print_dialog("tobias: hah! Of corse i will not have any problems with friend like you"),nl,
+    tobias_talking_options,
+    handle_tobias_response,
+    print_dialog("tobias: You are like brother to me."),nl,
+    print_dialog("tobias: about brothers, i hope mine will grow up and become like you."),nl,
+    print_dialog("tobias: now he is just 10."),nl,
+    print_dialog("tobias: not like my sister, she is 12"),nl,
+    print_dialog("tobias: oh i have a funny story abaout her."),nl,
+    print_dialog("You: i have to go..."),nl.
 
+    
+
+handle_tobias_response() :-
+    read(Choice), nl,
     (  (Choice = 4, waffle_task_done) ->
         print_dialog("You: Wanna eat some waffles?"), nl,
-        print_dialog("Ted: oh i love waffles"), nl,
+        print_dialog("Tobias: oh i love waffles"), nl,
         !
     ;  Choice = 1 ->
         print_dialog("You: yeah"), nl
@@ -332,61 +355,29 @@ talk(ted) :-
     ; Choice = 3 ->
         print_dialog("You: nice"),nl
     ;
-        print_dialog("Ted: Dont you have anything to add?"),nl,
-        print_dialog("Ted: then i will continue... Where did i ended? hmm"),nl
-    ),
-
-    ted_talking_more(3),
-    true.
+        print_dialog("Tobias: Dont you have anything to add?"),nl,
+        print_dialog("Tobias: then i will continue... Where did i ended? hmm"),nl
+    ).
 
 
-ted_talking_more(X) :-
-    X > 0,
-    print_dialog("Ted: a"),nl,
-    print_dialog("Ted: b"),nl,
-    print_dialog("Ted: c"),nl,
-    print_dialog("Ted: oh you my friend"),nl,
-    ted_talking_options,
-    read(Choice), nl,
 
-    (  (Choice = 4, waffle_task_done) ->
-        print_dialog("You: Wanna eat some waffles?"), nl,
-        print_dialog("Ted: oh i love waffles"), nl,
-        !
-    ;  Choice = 1 ->
-        print_dialog("You: yeah"), nl
-    ; Choice = 2 ->
-        print_dialog("You: ok"), nl
-    ; Choice = 3 ->
-        print_dialog("You: nice"),nl
-    ;
-        print_dialog("Ted: Dont you have anything to add?"),nl,
-        print_dialog("Ted: then i will continue... Where did i ended? hmm"),nl
-    ),
-
-    X1 is X-1,
-    ted_talking_more(X1).
-
-ted_talking_more(0) :-
-    print_dialog("You: I have to go"),nl.
-
-ted_talking_options() :-
-    write("1. yeah"),nl,
-    write("2. ok"), nl,
-    write("3. nice"),nl,
+tobias_talking_options() :-
+    write("1. Yeah"),nl,
+    write("2. Ok"), nl,
+    write("3. Nice"),nl,
     (waffle_task_done->
     write("4. Wanna eat some waffles?"),nl
     ; true).
 
-try_log_in_to_ted_computer(Pass):-
+try_log_in_to_tobias_computer(Pass):-
 
     Pass=="1234ABC",
-    write("You succesfully loged into computed"),
-    retractall(ted_doesnt_know_password),
-    assert(ted_knows_passowrd).
+    write("You succesfully loged into computobias"),
+    retractall(tobias_doesnt_know_password),
+    assert(tobias_knows_passowrd).
 
 
-try_log_in_to_ted_computer(_):-
+try_log_in_to_tobias_computer(_):-
     write("Wrong password").
 
 
@@ -425,7 +416,7 @@ describe(right_wing) :-
 check(piece_of_paper) :-
     holding(piece_of_paper),
     !,
-    write("'code is 123ABC' is written on paper").      %zrobic_tak_aby_sie_przedmiot_pokazywal_po_podniesieniu%
+    write("'code is 1234ABC' is written on paper").      %zrobic_tak_aby_sie_przedmiot_pokazywal_po_podniesieniu%
 
 check(_) :-
     write("You don't have that item").
