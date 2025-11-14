@@ -8,7 +8,7 @@
 :- multifile object_at/2.
 :- dynamic talked_to/1.
 :- dynamic rat_in_the_restroom/0.
-
+:- dynamic rotten_milk_in_chest/0.
 :- retractall(ted_knows_passowrd), retractall(waffle_task), retractall(talked_to(_)).
 floor(left_wing,basement).
 floor(corridor_A,basement).
@@ -33,6 +33,7 @@ first_wrs_interaction.
 ted_doesnt_know_password.
 first_ted_interaction.
 rat_in_the_restroom.
+rotten_milk_in_chest.
 
 
 path(wrs,corridor_B).
@@ -71,7 +72,37 @@ describe(left_wing) :-
     write("The stufy air everywhere..."),nl,
     write("Thought of resignment coumes throught your mind. Is it really worth it?"),nl,
     write("Maybe somewhere else exists a better place for me."),nl,
-    write("You can go to the left_elevator if you want to change floor."),nl.
+    write("You can go to the left_elevator if you want to change floor."),nl,
+    write("There is a wooden chest in the corner."),nl,
+    write("Hint:"),nl,
+    write("Type: open_chest").
+
+open_chest() :-
+    i_am_at(left_wing),
+    rotten_milk_in_chest,
+    !,
+    write("There is a bottle of milk inside."),nl,
+    write("It's not safe to take it."),nl,
+    (waffle_task ->
+        write("*We need that milk so we can make waffles...*"),nl
+    ;   true
+    ),
+    write("Type:"),nl,
+    write("1. take it"),nl,
+    write("2. leave it"),nl,
+    read(Answer),
+    (   Answer = 1 ->
+        assert(holding(rotten_milk)),
+        retract(rotten_milk_in_chest),
+        write("You took it."), nl
+    ;   Answer = 2 ->
+        write("Better not."), nl
+    ;   true
+    ).
+
+open_chest() :-
+    i_am_at(left_wing),
+    write("it looks like its nothing here.").
 
 describe(corridor_A):-
     write("Oh, that smell is killing you."),nl,

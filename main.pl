@@ -6,7 +6,7 @@
 :-[instructions].
 :-[first_floor].
 :-[floor_28].
-:- retractall(i_am_at(_)).
+:- retractall(i_am_at(_)), retractall(holding(_)).
 respect(0).
 money(200).
 
