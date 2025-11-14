@@ -34,9 +34,9 @@ tobias_doesnt_know_password.
 first_tobias_interaction.
 rat_in_the_restroom.
 rotten_milk_in_chest.
-holding(rotten_milk).
-holding(sugar).
-holding(bag_of_flour).
+%holding(rotten_milk).
+%holding(sugar).
+%holding(bag_of_flour).
 
 
 path(wrs,corridor_B).
