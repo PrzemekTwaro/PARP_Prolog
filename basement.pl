@@ -111,7 +111,7 @@ talk(bald_guy) :-
     assert(talked_to(bald_guy_twice)).
 
 talk(bald_guy) :-
-    print_dialog("nice").
+    print_dialog("Once again, thank you.").
 
 
 
@@ -120,18 +120,60 @@ talk(bald_guy) :-
 
 describe(wrs) :-
     first_wrs_interaction,
-    print_dialog("W: OH YOU ARE FINALLY HERE!!!"),nl,
+    !,
+    print_dialog("wrs_girl: OH YOU ARE FINALLY HERE!!!"),nl,
     print_dialog("You: ?"),nl,
-    print_dialog("W: TODAY IS WAFFLE DAY! UNFORTUNALY NOONE THOUGHT ABAOUT BRINGING INGRIDIENTS."),nl,
-    print_dialog("You: ....I am not even a part of it. Who do you think i am?"),nl, %wybory%
-    print_dialog("W: Just go already. We need milk, sugar and flour."),nl,
-    print_dialog("W: Here! take that money and buy some sugar in the caffe. I dont know where other ingridients are"),nl,
+    print_dialog("wrs_girl: TODAY IS WAFFLE DAY! UNFORTUNALY NOONE THOUGHT ABAOUT BRINGING INGRIDIENTS."),nl,
+    print_dialog("wrs_girl: ....I am not even a part of it. Who do you think i am?"),nl, %wybory%
+    print_dialog("wrs_girl: Just go already. We need milk, sugar and flour."),nl,
+    print_dialog("wrs_girl: Here! take that money and buy some sugar in the caffe. I dont know where other ingridients are"),nl,
     print_dialog("*She has to be on some drugs*"),
     assertz(waffle_task),
     retract(first_wrs_interaction).
 
 describe(wrs) :-
-    write("You are in wrs").
+    write("You are in wrs"),nl,
+    write("there is this wrs_girl."),nl.
+
+talk(wrs_girl) :-
+    i_am_at(wrs),
+    holding(bag_of_flour),
+    holdnig(sugar),
+    holding(milk),
+    print_dialog("wrs_girl: oh you managed to find them all."),nl,
+    print_dialog("wrs_girl: now we can make some waffles."),nl,
+    write("Hint:"),nl,
+    write("Type: create(waffles)").
+
+create_waffles() :-
+    i_am_at(wrs),
+    retract(bag_of_flour),
+    retract(sugar),
+    retract(milk),
+    assert(waffle_task_done),
+    retract(waffle_task),
+    print_dialog("wrs_girl: NICE!!!"),nl,
+    print_dialog("wrs_girl: Now you can spread the information about our waffles."),nl,
+    print_dialog("wrs_girl: Also take some for yourself"),nl,
+    assert(holding(waffles)),
+    add_respect(100).
+
+
+
+
+
+talk(wrs_girl) :-
+    i_am_at(wrs),
+    print_dialog("wrs_girl: It look like you didnt find all of ingridients yet."),nl,
+    print_dialog("wrs_girl: you are missing: "),nl,
+    (\+ holding(bag_of_flour)->
+    print_dialog("wrs_girl: flour."),nl;true),
+    (\+ holding(sugar)->
+    print_dialog("wrs_girl: sugar."),nl;true),
+    (\+ holding(milk)->
+    print_dialog("wrs_girl: milk."),nl;true).
+
+
 
 describe(lab_09) :-
     first_ted_interaction,
