@@ -7,9 +7,9 @@
 
 
 draw_map(ground_floor) :-
-        write("[left_elevator]                                                               [right_elevator]"),nl,nl,
-        write("[coatroom]-----------------------------[ugly_corridor]-------------------------[cisco_academy]"),nl,nl,
-        write("                 [library] [nice_mens_toilet]          [amplitron_club] [caffe]").
+    write("                    [amplitron_club] [caffe]     [nice_mens_toilet] [library]"), nl,nl,
+    write("[left_elevator]                                                               [right_elevator]"),nl,nl,
+    write("[cisco_academy]-----------------------------[ugly_corridor]-------------------------[coatroom]"),nl,nl.
 
 
 /* Coatroom */

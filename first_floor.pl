@@ -70,10 +70,10 @@ describe(lecture_133):-
 talk(student_133):-
     i_am_at(lecture_133),
     print_dialog("Student: You know what, I think I'm done with this class."), nl,
-    print_dialog("Student: The professor is so boring, most people can't take it anymore."), nl,
+    print_dialog("Student: It is soooo boring, most people can't take it anymore."), nl,
     print_dialog("You: Yeah, I totally agree with you."), nl,
-    print_dialog("You: Bro i got this weird message from our faculty, look."),nl,
-    print_dialog("Student: oh damn, start searching for money right now!"),nl.
+    print_dialog("You: Bro I got this weird message from our faculty, look."),nl,
+    print_dialog("Student: Oh damn, It doen't look good. Better go talk to the Dean bro..."),nl.
 
 
 /* corridor F */
