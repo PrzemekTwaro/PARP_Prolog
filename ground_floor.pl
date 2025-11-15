@@ -60,7 +60,7 @@ sandwitch_price(10).
 
 talk(mark) :-
     talked_to(mark),
-    print_dialog("Mark: thanks bro!"),
+    print_dialog("Mark: Hi!"),
     !.
 
 talk(mark) :-
@@ -74,17 +74,20 @@ talk(mark) :-
     string_concat(Part1, " zl...", Final),
     print_dialog(Final), nl,
     money(X),
-    ( X >= S ->
+    write("1. Buy Mark the sandwitch"), nl,
+    write("2. Don't buy him a sandwitch"), nl,
+    read(Choice), nl,
+    ( X >= S, Choice = 1 ->
         print_dialog("*I don't want him to starve, I guess.*"), nl,
         spend_money(S),
-        print_dialog("You: here you go. Here is your sandwitch."), nl,
-        print_dialog("Mark: Dude, you're awsome. Thanks bro!"), nl,
-        add_respect(12),
+        print_dialog("You: There you go. Here is your sandwitch."), nl,
+        print_dialog("Mark: Dude, you're awesome. Thanks bro!"), nl,
+        add_respect(10), nl,
         assert(talked_to(mark))
     ;
         print_dialog("You: Sorry, I can't afford it..."), nl,
         print_dialog("Mark: Seriously man!?"), nl,
-        add_respect(-2)
+        add_respect(-2), nl
     ).
 
 
@@ -144,10 +147,13 @@ talk(librarian) :-
     print_dialog("You: Good afternoon ma'am. I would like to pay the fees for the books I never returned. You see... the thing is I've lost them."), nl,
     library_price(P),
     string_concat("librarian: Finally!!! You should have done it a long time ago mister. It's gonna be ", P, Part1),
-    string_concat(Part1, " zl.", Final),
+    string_concat(Part1, " zl. Better pay now because the fine is going up real fast.", Final),
     print_dialog(Final), nl,
     money(X),
-    ( X >= P ->
+    write("1. Pay the fine."), nl,
+    write("2. Don't pay the fine."), nl,
+    read(Choice), nl,
+    ( X >= P, Choice = 1 ->
         print_dialog("You: Here you go."), nl,
         spend_money(P),
         print_dialog("*Holy cow I am BROKE*"), nl,
