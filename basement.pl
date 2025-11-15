@@ -9,6 +9,7 @@
 :- dynamic talked_to/1.
 :- dynamic rat_in_the_restroom/0.
 :- dynamic rotten_milk_in_chest/0.
+:- dynamic tobias_alive/0.
 :- retractall(tobias_knows_passowrd), retractall(waffle_task), retractall(talked_to(_)).
 floor(left_wing,basement).
 floor(corridor_A,basement).
@@ -34,9 +35,11 @@ tobias_doesnt_know_password.
 first_tobias_interaction.
 rat_in_the_restroom.
 rotten_milk_in_chest.
+tobias_alive.
 %holding(rotten_milk).
 %holding(sugar).
 %holding(bag_of_flour).
+%waffle_task_done.
 
 
 path(wrs,corridor_B).
@@ -223,14 +226,23 @@ describe(lab_09) :-
     !.
 
 describe(lab_09) :-
-    write("You enter lab_09"),nl.
+    tobias_alive,
+    !,
+    write("You enter lab_09"),nl,
+    write("Tobias is next to his computer.").
 
+describe(lab_09) :-
+    
+    write("You enter lab_09"),nl,
+    write("This time you dont see tobias."),nl.
+   
 
 talk(programers):-
     i_am_at(corridor_A),
     waffle_task,
     !,
-    print_dialog("You: gofry..."),nl.
+    print_dialog("You: There are waffles in wrs."),nl,
+    print_dialog("Programers: hmmmmm......").
 
 talk(programers):-
     i_am_at(corridor_A),
@@ -285,8 +297,8 @@ talk(cool_guy):-
 
 
 cool_guy_talk_options :-
-    write("1. have you heard what Mariusz Zajac said about probability today??? It was so fascinating."), 
-    write("2. When the lecture starts?"), 
+    write("1. have you heard what Mariusz Zajac said about probability today??? It was so fascinating."), nl,
+    write("2. When the lecture starts?"), nl,
     (   waffle_task ->
         write("3. Do you know where can i find ingredients for waffles?")
     ;   true).
@@ -325,19 +337,21 @@ talk(tobias) :-
     print_dialog("tobias: I am here anytime you need me."), nl,
     print_dialog("tobias: Remember if you need something just say."), nl,
     print_dialog("tobias: You rescued me."), nl,
-    tobias_talking_options,
-    handle_tobias_response,
+    tobias_talking_options_without_w,
+    handle_tobias_response_withou_w,
     print_dialog("tobias: I mean i am really glad that i crossed pathes with you."),nl,
     print_dialog("tobias: Who could know what could happen if i didnt log in."),nl,
     print_dialog("tobias: i hope i will never have troubles like this."),nl,
     print_dialog("tobias: hah! Of corse i will not have any problems with friend like you"),nl,
-    tobias_talking_options,
-    handle_tobias_response,
+    tobias_talking_options_without_w,
+    handle_tobias_response_withou_w,
     print_dialog("tobias: You are like brother to me."),nl,
     print_dialog("tobias: about brothers, i hope mine will grow up and become like you."),nl,
     print_dialog("tobias: now he is just 10."),nl,
     print_dialog("tobias: not like my sister, she is 12"),nl,
     print_dialog("tobias: oh i have a funny story abaout her."),nl,
+    tobias_talking_options,
+    handle_tobias_response,
     print_dialog("You: i have to go..."),nl.
 
     
@@ -345,8 +359,11 @@ talk(tobias) :-
 handle_tobias_response() :-
     read(Choice), nl,
     (  (Choice = 4, waffle_task_done) ->
-        print_dialog("You: Wanna eat some waffles?"), nl,
-        print_dialog("Tobias: oh i love waffles"), nl,
+        print_dialog("You: Hey i got you some waffles?"), nl,
+        print_dialog("Tobias: oh, thank you."), nl,
+        print_dialog("Tobias: you are the best."),nl,
+        write("Tobias is no longer with us."),nl,
+        retract(tobias_alive),
         !
     ;  Choice = 1 ->
         print_dialog("You: yeah"), nl
@@ -359,14 +376,31 @@ handle_tobias_response() :-
         print_dialog("Tobias: then i will continue... Where did i ended? hmm"),nl
     ).
 
+tobias_talking_options_without_w():-
+    write("1. Yeah"),nl,
+    write("2. Ok"), nl,
+    write("3. Nice"),nl.
 
+handle_tobias_response_withou_w() :-
+    read(Choice), nl,
+    (  
+    Choice = 1 ->
+        print_dialog("You: yeah"), nl
+    ; Choice = 2 ->
+        print_dialog("You: ok"), nl
+    ; Choice = 3 ->
+        print_dialog("You: nice"),nl
+    ;
+        print_dialog("Tobias: Dont you have anything to add?"),nl,
+        print_dialog("Tobias: then i will continue... Where did i ended? hmm"),nl
+    ).
 
 tobias_talking_options() :-
     write("1. Yeah"),nl,
     write("2. Ok"), nl,
     write("3. Nice"),nl,
     (waffle_task_done->
-    write("4. Wanna eat some waffles?"),nl
+    write("4. 'give him waffles'"),nl
     ; true).
 
 try_log_in_to_tobias_computer(Pass):-
@@ -374,6 +408,7 @@ try_log_in_to_tobias_computer(Pass):-
     Pass=="1234ABC",
     write("You succesfully loged into computobias"),
     retractall(tobias_doesnt_know_password),
+    add_respect(30).
     assert(tobias_knows_passowrd).
 
 
