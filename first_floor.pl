@@ -73,7 +73,7 @@ talk(student_133):-
     print_dialog("Student: It is soooo boring, most people can't take it anymore."), nl,
     print_dialog("You: Yeah, I totally agree with you."), nl,
     print_dialog("You: Bro I got this weird message from our faculty, look."),nl,
-    print_dialog("Student: Oh damn, It doen't look good. Better go talk to the Dean bro..."),nl.
+    print_dialog("Student: Oh damn, It doesn't look good. Better go talk to the Dean bro..."),nl.
 
 
 /* corridor F */
@@ -123,7 +123,7 @@ talk(guy_with_a_hat):-
     print_dialog("Hat_guy:You know that if you kiss the monument in the forehead.."), nl,
     print_dialog("Big Head Monument: ..."), nl,
     print_dialog("Hat_guy: you will do great on your next exam."), nl,
-    print_dialog("You: ehhhh, what a bullshit."), nl,
+    print_dialog("You: ehhhh, such bullshit."), nl,
     print_dialog("Hat_guy: hehe (started vanishing) "), nl.
 
 
@@ -276,8 +276,8 @@ talk(dean):-
 
 talk(dean):-
     i_am_at(deans_office),
-    print_dialog("Dean: Well, well , well who we have here."),nl,
-    print_dialog("You: Hello sir, I would like to discuss email on outlook."),nl,
+    print_dialog("Dean: Well, well , well who do we have here."),nl,
+    print_dialog("You: Hello sir, I would like to discuss the email on outlook."),nl,
     print_dialog("Dean: oh shit, fucking OUTLOOK I HATE IT!"),nl,
     print_dialog("Dean: sit and drink with me, you busted your ass for it"),nl,
     print_dialog("He poured you a glass of \"Duch Puszczy.\""),nl,
