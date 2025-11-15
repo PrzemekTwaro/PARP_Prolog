@@ -65,6 +65,14 @@ take(X) :-
         write("You're already holding it!"),
         !, nl.
 
+take(piece_of_paper) :-
+        i_am_at(Place),
+        object_at(piece_of_paper, Place),
+        retract(object_at(piece_of_paper, Place)),
+        assert(holding(piece_of_paper)),
+        write("You took a piece_of_paper. There is written:"),nl,
+        write("code is 1234ABC"),nl,
+        !.
 take(X) :-
         i_am_at(Place),
         object_at(X, Place),

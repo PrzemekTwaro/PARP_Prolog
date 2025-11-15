@@ -29,7 +29,9 @@ instructions :-
     write("show_respect. -> to see how many respect points do you have"),nl,
     write("show_money. -> to see how much money do you have"),nl,
     write("show_map. -> to see the map of the current floor"),nl,
-    write("inventory. -> to see the your current inventory"),nl.
+    write("inventory. -> to see the your current inventory"),nl,
+    write("instructions. -> available instructions"),nl,
+    write("check(object). -> investigate the object"),nl.
 
 intro.
 

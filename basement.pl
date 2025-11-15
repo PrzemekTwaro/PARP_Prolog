@@ -408,7 +408,7 @@ try_log_in_to_tobias_computer(Pass):-
     Pass=="1234ABC",
     write("You succesfully loged into computobias"),
     retractall(tobias_doesnt_know_password),
-    add_respect(30).
+    add_respect(30),
     assert(tobias_knows_passowrd).
 
 
@@ -445,7 +445,8 @@ talk(rat) :-
 
 describe(right_wing) :-
     write("You are in right wing"),nl,
-    write("*ahhh enering this dungeon, i resemble memories from first semester*").
+    write("*ahhh enering this dungeon, I recall the memories from the first semester*").
+
 
 
 check(piece_of_paper) :-
