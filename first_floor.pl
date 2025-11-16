@@ -48,7 +48,7 @@ describe(lecture_133) :-
     \+ beginning(lecture_133),!,
     assert(beginning(lecture_133)),
     write("Whaat how did it happen. Something is off."),nl,
-    write("I need to find dean's office."),nl,
+    write("I need to find the dean's office."),nl,
     write("There are only few students in the room,"),nl,
     write("there is a student right in front of you."),nl,
     write("Type talk(student_133) to make a conversation."),nl,

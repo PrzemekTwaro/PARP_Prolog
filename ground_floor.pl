@@ -8,8 +8,8 @@
 
 draw_map(ground_floor) :-
     write("                    [amplitron_club] [caffe]     [nice_mens_toilet] [library]"), nl,nl,
-    write("[left_elevator]                                                               [right_elevator]"),nl,nl,
-    write("[cisco_academy]-----------------------------[ugly_corridor]-------------------------[coatroom]"),nl,nl.
+    write("[left_elevator]                                                                     [right_elevator]"),nl,nl,
+    write("[cisco_academy]--------------------------------[ugly_corridor]----------------------------[coatroom]"),nl,nl.
 
 
 /* Coatroom */
@@ -19,7 +19,7 @@ floor(coatroom, ground_floor).
 describe(coatroom) :-
     write("You stand in front of the coatroom."), nl,
     write("There is an ugly_corridor to your left."), nl,
-    write("You can go to the left_elevator from here."), nl,
+    write("You can go to the right_elevator from here."), nl,
     write("It shows it's on the 28th floor... *Hmmm... weird...*"), nl,
     write("Your friend Jack is coming your way."), nl.
 
@@ -152,7 +152,7 @@ floor(cisco_academy, ground_floor).
 describe(cisco_academy) :-
     write("You're by the cisco_academy."), nl,
     write("There is an ugly_corridor to your right."), nl,
-    write("You can go to the right_elevator from here."), nl,
+    write("You can go to the left_elevator from here."), nl,
     write("It shows it's on the -|_th floor..."), nl,
     write("Nothing interesting here..."), nl.
 
