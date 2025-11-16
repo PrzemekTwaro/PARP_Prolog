@@ -243,11 +243,11 @@ talk(toilet_guys):-
             print_dialog("Guys: OG toilet is the best!"),nl,
             print_dialog("Guys: AUAUAUAU"),
             add_respect(10),
-            assert(talked_to(guys_group))
+            assert(talked_to(toilet_guys))
         )
     ; X = 3 ->
         (
-            print_dialog("Guys: basement toilet is small and cozy but it is incorrect"),nl,
+            print_dialog("Guys: basement toilet is small and cozy but it is incorrect answer"),nl,
             print_dialog("Someone: but the lock is broken there..."),nl,
             print_dialog("You: oh damn i didnt know that"),nl
 
