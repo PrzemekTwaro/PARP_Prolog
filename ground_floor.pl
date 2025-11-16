@@ -53,8 +53,8 @@ describe(caffe) :-
     write("Doors to the ugly_corridor are behind you."), nl,
     write("*Them prices are not bad...*"), nl,
     write("*I wonder for how long*"), nl,
-    write("You see your friend Mark hungrily looking at the sandwiches."), nl.
-
+    write("You see your friend Mark hungrily looking at the sandwiches."), nl,
+    write("The cashier behind the counter is looking at you."), nl.
 
 sandwitch_price(10).
 
@@ -90,6 +90,39 @@ talk(mark) :-
         add_respect(-2), nl
     ).
 
+hotdog_price(7).
+sugar_price(5).
+
+talk(cashier) :-
+    print_dialog("Cashier: What would you like to buy?"), nl,
+    sandwitch_price(Sand_price),
+    hotdog_price(Hot_price),
+    sugar_price(Sug_price),
+    string_concat("1. Sandwitch (", Sand_price, Part1_Sand),
+    string_concat(Part1_Sand, " zl)", Sandwitch),
+    string_concat("2. Hotdog (", Hot_price, Part1_Hot),
+    string_concat(Part1_Hot, " zl)", Hotdog),
+    string_concat("3. Sugar (", Sug_price, Part1_Sug),
+    string_concat(Part1_Sug, " zl)", Sugar),
+    write(Sandwitch), nl,
+    write(Hotdog), nl,
+    write(Sugar), nl,
+    read(Choice), nl,
+    ( Choice = 1 ->
+        print_dialog("Cashier: Here you go."), nl,
+        spend_money(Sand_price),
+        assert(holding(sandwitch))
+    ; Choice = 2 ->
+        print_dialog("Cashier: Here you go."), nl,
+        spend_money(Hot_price),
+        assert(holding(hotdog))
+    ; Choice = 3 ->
+        print_dialog("Cashier: Here you go."), nl,
+        spend_money(Sug_price),
+        assert(holding(sugar))
+    ;
+        print_dialog("Cashier: We don't have it."),nl
+    ).
 
 /* Amplitron Club */
 
