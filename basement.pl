@@ -437,6 +437,7 @@ describe(restroom) :-
     write("You enter the restroom").
 
 kick(rat) :-
+    i_am_at(restroom),
     retract(rat_in_the_restroom).
 
 talk(rat) :-
