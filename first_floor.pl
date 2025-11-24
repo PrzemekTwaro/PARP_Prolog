@@ -103,7 +103,7 @@ talk(boys_group):-
     i_am_at(corridor_F),
     print_dialog("You: Hey guys, what are you doing here?"),nl,
     print_dialog("Boys: We are watching video of a dog playing a piano."),nl,
-    print_dialog("You: Cool, can J join you?"),nl,
+    print_dialog("You: Cool, can I join you?"),nl,
     print_dialog("Boys: Sure, come watch with us!"),nl,
     assert(talked_to(boys_group)),
     add_respect(5).

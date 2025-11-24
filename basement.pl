@@ -27,7 +27,7 @@ floor(right_elevator, none).
 draw_map(basement) :-
         write("[left_elevator]                  [wrs]                                         [right_elevator]"),nl,nl,
         write("[left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]---[chill zone]---[right wing]"),nl,nl,
-        write("                                 [lab 09]        [restroom]").
+        write("                                 [lab_09]        [restroom]").
 
 
 first_wrs_interaction.
