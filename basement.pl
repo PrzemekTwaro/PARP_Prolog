@@ -149,6 +149,7 @@ talk(bald_guy) :-
     assert(talked_to(bald_guy_twice)).
 
 talk(bald_guy) :-
+    i_am_at(corridor_C),
     print_dialog("Once again, thank you.").
 
 

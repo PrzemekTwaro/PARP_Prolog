@@ -142,6 +142,7 @@ describe(womens_toilet) :-
 
 
 talk(cabin_occupant):-
+    i_am_at(womens_toilet),
     talked_to(cabin_occupant),
     !,
     write("Some girl entered the toilet and started screaming at you."),nl,
@@ -388,6 +389,7 @@ describe(right_corridor) :-
     write("type: talk(mouse)."),nl.
 
 talk(mouse) :-
+    i_am_at(right_corridor),
     talked_to(mouse),
     print_dialog("Mouse: I am the Guardian of this faculty."), nl, !.
 

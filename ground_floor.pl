@@ -59,6 +59,7 @@ describe(caffe) :-
 sandwitch_price(10).
 
 talk(mark) :-
+    i_am_at(caffe),
     talked_to(mark),
     print_dialog("Mark: Hi!"),
     !.
@@ -94,6 +95,7 @@ hotdog_price(7).
 sugar_price(5).
 
 talk(cashier) :-
+    i_am_at(caffe),
     print_dialog("Cashier: What would you like to buy?"), nl,
     sandwitch_price(Sand_price),
     hotdog_price(Hot_price),
@@ -171,6 +173,7 @@ describe(library) :-
 library_price(200).
 
 talk(librarian) :-
+    i_am_at(library),
     talked_to(librarian),
     print_dialog("librarian: Shhh... this is a library."),
     !.
@@ -223,10 +226,12 @@ describe(nice_mens_toilet) :-
     write("               who could unclog this toilet!"), nl, !.
 
 talk(cleaning_lady) :-
+    i_am_at(nice_mens_toilet),
     cleaning_lady_helped,
     print_dialog("cleaning_lady: Thank you very much good man!"), nl, !.
 
 talk(cleaning_lady) :-
+    i_am_at(nice_mens_toilet),
     print_dialog("You: I'm something of a strong boy myself, you know."), nl,
     print_dialog("cleaning_lady: Oh, please help me to unclog the toilet!"), nl,
     print_dialog("You: Will do, ma'am. Don't you worry."), nl,
