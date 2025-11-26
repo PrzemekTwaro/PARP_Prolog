@@ -31,13 +31,14 @@ You are an EiTI student who just woke up after the lecture. You got an email fro
     show_respect. -> to see how many respect points you have
     show_money. -> to see how much money you have
     show_map. -> to see the map of the current floor
-    inventory. -> to see your current inventory"
+    inventory. -> to see your current inventory
     instructions. -> available instructions
     check(object). -> investigate the object
 
 ## Map
+```
 - first_floor
-                        [left_elevator]     [lecture_161]    [mens_toilet]   [lecture_133]   [right_elevator]"
+                        [left_elevator]     [lecture_161]    [mens_toilet]   [lecture_133]   [right_elevator]
        [womens_toilet]--[left_corridor]-----[corridor_D]-----[corridor_E]----[corridor_F]-----[right_corridor]
                                                              [deans_office]
 
@@ -48,8 +49,8 @@ You are an EiTI student who just woke up after the lecture. You got an email fro
 
 - basement
        [left_elevator]                  [wrs]                                         [right_elevator]
-       [left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]---[chill zone]---[right wing]
+       [left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]---[chill_zone]---[right_wing]
                                         [lab_09]        [restroom]
-
+```
 
 
