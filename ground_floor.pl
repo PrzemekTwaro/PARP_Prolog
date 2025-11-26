@@ -7,9 +7,9 @@
 
 
 draw_map(ground_floor) :-
-    write("                    [amplitron_club] [caffe]     [nice_mens_toilet] [library]"), nl,nl,
-    write("[left_elevator]                                                               [right_elevator]"),nl,nl,
-    write("[cisco_academy]-----------------------------[ugly_corridor]-------------------------[coatroom]"),nl,nl.
+    write("                    [caffe] [amplitron_club]     [nice_mens_toilet] [library]"), nl,nl,
+    write("[left_elevator]                                                                     [right_elevator]"),nl,nl,
+    write("[cisco_academy]--------------------------------[ugly_corridor]----------------------------[coatroom]"),nl,nl.
 
 
 /* Coatroom */
@@ -19,7 +19,7 @@ floor(coatroom, ground_floor).
 describe(coatroom) :-
     write("You stand in front of the coatroom."), nl,
     write("There is an ugly_corridor to your left."), nl,
-    write("You can go to the left_elevator from here."), nl,
+    write("You can go to the right_elevator from here."), nl,
     write("It shows it's on the 28th floor... *Hmmm... weird...*"), nl,
     write("Your friend Jack is coming your way."), nl.
 
@@ -53,14 +53,15 @@ describe(caffe) :-
     write("Doors to the ugly_corridor are behind you."), nl,
     write("*Them prices are not bad...*"), nl,
     write("*I wonder for how long*"), nl,
-    write("You see your friend Mark hungrily looking at the sandwiches."), nl.
-
+    write("You see your friend Mark hungrily looking at the sandwiches."), nl,
+    write("The cashier behind the counter is looking at you."), nl.
 
 sandwitch_price(10).
 
 talk(mark) :-
+    i_am_at(caffe),
     talked_to(mark),
-    print_dialog("Mark: thanks bro!"),
+    print_dialog("Mark: Hi!"),
     !.
 
 talk(mark) :-
@@ -74,19 +75,56 @@ talk(mark) :-
     string_concat(Part1, " zl...", Final),
     print_dialog(Final), nl,
     money(X),
-    ( X >= S ->
+    write("1. Buy Mark the sandwitch"), nl,
+    write("2. Don't buy him a sandwitch"), nl,
+    read(Choice), nl,
+    ( X >= S, Choice = 1 ->
         print_dialog("*I don't want him to starve, I guess.*"), nl,
         spend_money(S),
-        print_dialog("You: here you go. Here is your sandwitch."), nl,
-        print_dialog("Mark: Dude, you're awsome. Thanks bro!"), nl,
-        add_respect(12),
+        print_dialog("You: There you go. Here is your sandwitch."), nl,
+        print_dialog("Mark: Dude, you're awesome. Thanks bro!"), nl,
+        add_respect(10), nl,
         assert(talked_to(mark))
     ;
         print_dialog("You: Sorry, I can't afford it..."), nl,
         print_dialog("Mark: Seriously man!?"), nl,
-        add_respect(-2)
+        add_respect(-2), nl
     ).
 
+hotdog_price(7).
+sugar_price(5).
+
+talk(cashier) :-
+    i_am_at(caffe),
+    print_dialog("Cashier: What would you like to buy?"), nl,
+    sandwitch_price(Sand_price),
+    hotdog_price(Hot_price),
+    sugar_price(Sug_price),
+    string_concat("1. Sandwitch (", Sand_price, Part1_Sand),
+    string_concat(Part1_Sand, " zl)", Sandwitch),
+    string_concat("2. Hotdog (", Hot_price, Part1_Hot),
+    string_concat(Part1_Hot, " zl)", Hotdog),
+    string_concat("3. Sugar (", Sug_price, Part1_Sug),
+    string_concat(Part1_Sug, " zl)", Sugar),
+    write(Sandwitch), nl,
+    write(Hotdog), nl,
+    write(Sugar), nl,
+    read(Choice), nl,
+    ( Choice = 1 ->
+        print_dialog("Cashier: Here you go."), nl,
+        spend_money(Sand_price),
+        assert(holding(sandwitch))
+    ; Choice = 2 ->
+        print_dialog("Cashier: Here you go."), nl,
+        spend_money(Hot_price),
+        assert(holding(hotdog))
+    ; Choice = 3 ->
+        print_dialog("Cashier: Here you go."), nl,
+        spend_money(Sug_price),
+        assert(holding(sugar))
+    ;
+        print_dialog("Cashier: We don't have it."),nl
+    ).
 
 /* Amplitron Club */
 
@@ -116,7 +154,7 @@ floor(cisco_academy, ground_floor).
 describe(cisco_academy) :-
     write("You're by the cisco_academy."), nl,
     write("There is an ugly_corridor to your right."), nl,
-    write("You can go to the right_elevator from here."), nl,
+    write("You can go to the left_elevator from here."), nl,
     write("It shows it's on the -|_th floor..."), nl,
     write("Nothing interesting here..."), nl.
 
@@ -135,6 +173,7 @@ describe(library) :-
 library_price(150).
 
 talk(librarian) :-
+    i_am_at(library),
     talked_to(librarian),
     print_dialog("librarian: Shhh... this is a library."),
     !.
@@ -144,10 +183,13 @@ talk(librarian) :-
     print_dialog("You: Good afternoon ma'am. I would like to pay the fees for the books I never returned. You see... the thing is I've lost them."), nl,
     library_price(P),
     string_concat("librarian: Finally!!! You should have done it a long time ago mister. It's gonna be ", P, Part1),
-    string_concat(Part1, " zl.", Final),
+    string_concat(Part1, " zl. Better pay now because the fine is going up real fast.", Final),
     print_dialog(Final), nl,
     money(X),
-    ( X >= P ->
+    write("1. Pay the fine."), nl,
+    write("2. Don't pay the fine."), nl,
+    read(Choice), nl,
+    ( X >= P, Choice = 1 ->
         print_dialog("You: Here you go."), nl,
         spend_money(P),
         print_dialog("*Holy cow I am BROKE*"), nl,
@@ -184,10 +226,12 @@ describe(nice_mens_toilet) :-
     write("               who could unclog this toilet!"), nl, !.
 
 talk(cleaning_lady) :-
+    i_am_at(nice_mens_toilet),
     cleaning_lady_helped,
     print_dialog("cleaning_lady: Thank you very much good man!"), nl, !.
 
 talk(cleaning_lady) :-
+    i_am_at(nice_mens_toilet),
     print_dialog("You: I'm something of a strong boy myself, you know."), nl,
     print_dialog("cleaning_lady: Oh, please help me to unclog the toilet!"), nl,
     print_dialog("You: Will do, ma'am. Don't you worry."), nl,

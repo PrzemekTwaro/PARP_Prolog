@@ -48,7 +48,7 @@ describe(lecture_133) :-
     \+ beginning(lecture_133),!,
     assert(beginning(lecture_133)),
     write("Whaat how did it happen. Something is off."),nl,
-    write("I need to find dean's office."),nl,
+    write("I need to find the dean's office."),nl,
     write("There are only few students in the room,"),nl,
     write("there is a student right in front of you."),nl,
     write("Type talk(student_133) to make a conversation."),nl,
@@ -103,7 +103,7 @@ talk(boys_group):-
     i_am_at(corridor_F),
     print_dialog("You: Hey guys, what are you doing here?"),nl,
     print_dialog("Boys: We are watching video of a dog playing a piano."),nl,
-    print_dialog("You: Cool, can J join you?"),nl,
+    print_dialog("You: Cool, can I join you?"),nl,
     print_dialog("Boys: Sure, come watch with us!"),nl,
     assert(talked_to(boys_group)),
     add_respect(5).
@@ -142,6 +142,7 @@ describe(womens_toilet) :-
 
 
 talk(cabin_occupant):-
+    i_am_at(womens_toilet),
     talked_to(cabin_occupant),
     !,
     write("Some girl entered the toilet and started screaming at you."),nl,
@@ -243,11 +244,11 @@ talk(toilet_guys):-
             print_dialog("Guys: OG toilet is the best!"),nl,
             print_dialog("Guys: AUAUAUAU"),
             add_respect(10),
-            assert(talked_to(guys_group))
+            assert(talked_to(toilet_guys))
         )
     ; X = 3 ->
         (
-            print_dialog("Guys: basement toilet is small and cozy but it is incorrect"),nl,
+            print_dialog("Guys: basement toilet is small and cozy but it is incorrect answer"),nl,
             print_dialog("Someone: but the lock is broken there..."),nl,
             print_dialog("You: oh damn i didnt know that"),nl
 
@@ -388,6 +389,7 @@ describe(right_corridor) :-
     write("type: talk(mouse)."),nl.
 
 talk(mouse) :-
+    i_am_at(right_corridor),
     talked_to(mouse),
     print_dialog("Mouse: I am the Guardian of this faculty."), nl, !.
 

@@ -25,9 +25,9 @@ floor(right_elevator, none).
 
 
 draw_map(basement) :-
-        write("[left_elevator]                  [WRS]                                         [right_elevator]"),nl,nl,
+        write("[left_elevator]                  [wrs]                                         [right_elevator]"),nl,nl,
         write("[left_wing]-----[corridor_A]-----[corridor_B]----[corridor_C]---[chill zone]---[right wing]"),nl,nl,
-        write("                                 [lab 09]        [restroom]").
+        write("                                 [lab_09]        [restroom]").
 
 
 first_wrs_interaction.
@@ -128,16 +128,16 @@ describe(corridor_C) :-
 
 talk(bald_guy) :-
     i_am_at(corridor_C),
-    \+ talked_to(bald_guy),       
+    \+ talked_to(bald_guy),
     print_dialog("You: Is there a queue to the toilet?"), nl,
     print_dialog("bald_guy: Yeah I want to use it but there is a rat."), nl,
-    assert(talked_to(bald_guy)).  
+    assert(talked_to(bald_guy)).
 
 talk(bald_guy) :-
     i_am_at(corridor_C),
-    talked_to(bald_guy),          
-    !,                             
-    (   \+ rat_in_the_restroom      
+    talked_to(bald_guy),
+    !,
+    (   \+ rat_in_the_restroom
     ->  ( talked_to(rat)
         ->  print_dialog("bald_guy: I heard that you spoke to that rat. You sick weirdo."), nl,
             add_respect(2)
@@ -149,6 +149,7 @@ talk(bald_guy) :-
     assert(talked_to(bald_guy_twice)).
 
 talk(bald_guy) :-
+    i_am_at(corridor_C),
     print_dialog("Once again, thank you.").
 
 
@@ -234,10 +235,10 @@ describe(lab_09) :-
     write("Tobias is next to his computer.").
 
 describe(lab_09) :-
-    
+
     write("You enter lab_09"),nl,
     write("This time you dont see tobias."),nl.
-   
+
 
 talk(programmers):-
     i_am_at(corridor_A),
@@ -356,7 +357,7 @@ talk(tobias) :-
     handle_tobias_response,
     print_dialog("You: i have to go..."),nl.
 
-    
+
 
 handle_tobias_response() :-
     read(Choice), nl,
@@ -385,7 +386,7 @@ tobias_talking_options_without_w():-
 
 handle_tobias_response_withou_w() :-
     read(Choice), nl,
-    (  
+    (
     Choice = 1 ->
         print_dialog("You: yeah"), nl
     ; Choice = 2 ->
@@ -436,6 +437,7 @@ describe(restroom) :-
     write("You enter the restroom").
 
 kick(rat) :-
+    i_am_at(restroom),
     retract(rat_in_the_restroom).
 
 talk(rat) :-
