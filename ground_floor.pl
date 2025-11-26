@@ -132,7 +132,7 @@ describe(library) :-
     write("*Is it because of those 10 books from last year, which I have never returned?*"), nl,
     write("*I'm pretty sure I lost them all. I should probably pay the fee...*"), nl.
 
-library_price(200).
+library_price(150).
 
 talk(librarian) :-
     talked_to(librarian),
