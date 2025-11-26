@@ -1,6 +1,6 @@
 # PARP PROJECT
 
-# Authors
+## Authors
     - Przemysław Twarowski
     - Cezary Jankowski
     - Mateusz Piasecki
